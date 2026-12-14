@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "folder-structure": {
+      "commit": "246592d64b138aba03886a0f5a307dee18f5b60a",
+      "computedHash": "1fc6cdc93974f39ad34f931d05423ec20adb8abf1b80e3fd602968bb5d7f79c9",
+      "skillPath": "skills/folder-structure/SKILL.md",
+      "source": "riteshbarman02/Folder_structure_skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

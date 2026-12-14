@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Editor UI theme. Values mirror src/lib/design/tokens.ts (DESIGN.md). */
+:root {
+  --ink: #0c0e12;
+  --body: #616265;
+  --meta: #7c7d7f;
+  --surface: #f9fafb;
+  --surface-dark: #f6f8f9;
+  --surface-hover: #f2f4f7;
+  --hairline: #ebeef2;
+  --white: #ffffff;
+  --green: #34a853;
+  --green-dark: #277e3e;
+  --green-darker: #123b1d;
+  --green-light: #ebf6ee;
+  --green-light-active: #c0e4ca;
+  --red: #ea4335;
+  --red-dark: #b03228;
+  --red-light: #fdeceb;
+  --yellow-light: #fff8e6;
+  --yellow-darker: #584201;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-meta: var(--meta);
+  --color-surface: var(--surface);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-hover: var(--surface-hover);
+  --color-hairline: var(--hairline);
+  --color-brand: var(--green-dark);
+  --color-brand-bright: var(--green);
+  --color-brand-darker: var(--green-darker);
+  --color-brand-light: var(--green-light);
+  --color-brand-light-active: var(--green-light-active);
+  --color-danger: var(--red-dark);
+  --color-danger-light: var(--red-light);
+  --color-warn-light: var(--yellow-light);
+  --color-warn: var(--yellow-darker);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+}
+
+/* thin scrollbars for the side panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #c9ced6 transparent;
+}
