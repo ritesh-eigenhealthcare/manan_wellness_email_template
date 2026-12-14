@@ -1,0 +1,1 @@
+# manan_wellness_email_template
