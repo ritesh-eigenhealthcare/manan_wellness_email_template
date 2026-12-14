@@ -42,7 +42,8 @@ export const role = {
   pageBg: palette.surface.normal,
   cardBg: palette.surface.white,
   band: palette.green.light,
-  footerBg: palette.surface.dark,
+  footerBg: palette.surface.normalHover,
+  bandNeutral: palette.surface.normalHover,
   illustrationBg: palette.surface.whiteActive,
   heading: palette.grey.ink,
   headingOnGreen: palette.green.darker,
@@ -78,20 +79,27 @@ export const swatches: { label: string; value: string }[] = [
 ];
 
 export const fontStacks = {
+  jakarta: {
+    label: "Plus Jakarta Sans",
+    short: "Jakarta",
+    css: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    link: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+  },
   inter: {
     label: "Inter",
+    short: "Inter",
     css: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    link: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
   },
   system: {
     label: "System sans",
+    short: "System",
     css: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    link: "",
   },
-  georgia: { label: "Georgia (serif)", css: "Georgia, 'Times New Roman', Times, serif" },
+  georgia: { label: "Georgia (serif)", short: "Georgia", css: "Georgia, 'Times New Roman', Times, serif", link: "" },
 } as const;
 export type FontKey = keyof typeof fontStacks;
-
-export const INTER_LINK =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap";
 
 /** Type scale (DESIGN.md 3). */
 export const type = {

@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUp, ChevronsUp, Copy, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BLOCK_NAMES } from "@/lib/template/describe";
 import { findBlock, findSection } from "@/lib/template/ops";
 import { useEditorStore } from "@/store/editor-store";
 
@@ -12,17 +13,6 @@ export interface Box {
   height: number;
 }
 
-const BLOCK_LABEL: Record<string, string> = {
-  heading: "Heading",
-  text: "Text",
-  button: "Button",
-  image: "Image",
-  step: "Step number",
-  divider: "Divider",
-  spacer: "Spacer",
-  linkrow: "Links",
-  topbar: "Top bar",
-};
 
 export function SelectionToolbar({ box }: { box: Box | null }) {
   const template = useEditorStore((s) => s.template);
@@ -32,7 +22,7 @@ export function SelectionToolbar({ box }: { box: Box | null }) {
 
   const isBlock = selection.kind === "block";
   const label = isBlock
-    ? (BLOCK_LABEL[findBlock(template, selection.id)?.block.type ?? ""] ?? "Block")
+    ? (BLOCK_NAMES[findBlock(template, selection.id)?.block.type ?? "text"] ?? "Block")
     : (findSection(template, selection.id)?.section.name ?? "Section");
 
   // Sit above the selection, or just inside it when there is no room.

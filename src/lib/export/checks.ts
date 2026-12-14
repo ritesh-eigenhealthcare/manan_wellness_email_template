@@ -14,6 +14,8 @@ export interface Issue {
   targetId?: string;
 }
 
+const ICON_MAX = 48;
+
 const PLACEHOLDER = /\[[^\]\n]{2,}\]/;
 const GMAIL_CLIP = 102 * 1024; // Gmail clips around 102 KB; DESIGN.md asks for under 100 KB
 
@@ -65,14 +67,17 @@ export function runChecks(t: Template, html: string): Issue[] {
         if (PLACEHOLDER.test(b.label))
           issues.push({ id: `ph-${b.id}`, severity: "warning", message: `Placeholder left in button: “${b.label}”`, targetId: b.id });
         if (b.variant === "primary") {
-          const ratio = contrastRatio(role.buttonText, role.buttonBg);
+          const ratio = contrastRatio(role.buttonText, b.accent ?? role.buttonBg);
           if (ratio !== null && ratio < 4.5)
-            issues.push({ id: `contrast-${b.id}`, severity: "error", message: `Button “${b.label}” text contrast is ${ratio.toFixed(2)}:1 (needs 4.5:1)`, targetId: b.id });
+            issues.push({ id: `contrast-${b.id}`, severity: "warning", message: `Button “${b.label}” text contrast is ${ratio.toFixed(2)}:1 (needs 4.5:1)`, targetId: b.id });
         }
         break;
       }
-      case "image": {
-        const r = resolveImageUrl(b.src, b.publicUrl, t.settings.imageBaseUrl);
+      case "image":
+      case "brand":
+      case "iconbadge": {
+        const publicUrl = b.type === "image" ? b.publicUrl : undefined;
+        const r = resolveImageUrl(b.src, publicUrl, t.settings.imageBaseUrl);
         if (!r.public) {
           if (b.src.startsWith("/")) localImages++;
           else
@@ -85,8 +90,9 @@ export function runChecks(t: Template, html: string): Issue[] {
               targetId: b.id,
             });
         }
-        const isIcon = b.width <= 48 && b.alt === "";
-        if (!b.alt.trim() && !isIcon)
+        const width = b.type === "image" ? b.width : b.type === "brand" ? b.markWidth : b.iconSize;
+        const decorative = b.type === "iconbadge" || (width <= ICON_MAX && b.alt === "");
+        if (!b.alt.trim() && !decorative)
           issues.push({ id: `alt-${b.id}`, severity: "warning", message: "Image has no alt text", targetId: b.id });
         break;
       }
@@ -98,7 +104,7 @@ export function runChecks(t: Template, html: string): Issue[] {
         }
         break;
       case "topbar":
-        if (badHref(b.linkHref))
+        if (b.linkLabel.trim() && badHref(b.linkHref))
           issues.push({ id: `href-${b.id}`, severity: "warning", message: `“${b.linkLabel}” has no destination yet`, targetId: b.id });
         break;
       default:

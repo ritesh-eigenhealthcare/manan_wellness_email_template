@@ -1,6 +1,5 @@
 import {
   CONTAINER_WIDTH,
-  INTER_LINK,
   MOBILE_BREAKPOINT,
   MOBILE_PAD_X,
   fontStacks,
@@ -10,8 +9,10 @@ import {
 import { sectionWidths } from "@/lib/template/ops";
 import type {
   Block,
+  BrandBlock,
   ButtonBlock,
   HeadingBlock,
+  IconBadgeBlock,
   ImageBlock,
   Section,
   Template,
@@ -108,6 +109,7 @@ function renderText(b: Extract<Block, { type: "text" }>, c: Ctx): string {
   const align = b.style.align ?? "left";
   const ratio = b.style.lineHeight ?? type.body.lineHeight;
   const color = b.style.color ?? type.body.color;
+  const spacing = b.style.letterSpacing;
   return `<tr><td${blockAttrs(c, b)} align="${align}" style="${css({
     padding: cellPadding(b),
     "text-align": align,
@@ -116,6 +118,8 @@ function renderText(b: Extract<Block, { type: "text" }>, c: Ctx): string {
     "font-size": px(size),
     "line-height": lh(size, ratio),
     "font-weight": weight,
+    "letter-spacing": spacing ? `${spacing}em` : undefined,
+    "text-transform": b.style.uppercase ? "uppercase" : undefined,
     color,
     "text-align": align,
   })}">${sanitizeInline(b.html, LINK)}</div></td></tr>`;
@@ -128,13 +132,14 @@ function vmlWidth(label: string, arrow: boolean, size: number): number {
 
 function renderButton(b: ButtonBlock, c: Ctx): string {
   const primary = b.variant === "primary";
-  const bg = primary ? role.buttonBg : "#FFFFFF";
-  const fg = primary ? role.buttonText : LINK;
+  const accent = b.accent ?? (primary ? role.buttonBg : LINK);
+  const bg = primary ? accent : "#FFFFFF";
+  const fg = primary ? role.buttonText : accent;
   const size = b.style.size ?? 16;
   const weight = b.style.weight ?? 500;
   const align = b.style.align ?? "left";
   const href = isSafeHref(b.href) ? b.href : "#";
-  const border = primary ? undefined : `1.5px solid ${LINK}`;
+  const border = primary ? undefined : `1.5px solid ${accent}`;
   const padV = primary ? 14 : 12.5;
   const full = b.fullWidth;
   const arrow = b.arrow ? `<span style="padding-left:8px;">&rarr;</span>` : "";
@@ -160,7 +165,7 @@ function renderButton(b: ButtonBlock, c: Ctx): string {
 
   const vml = isCanvas(c)
     ? ""
-    : `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${escapeAttr(href)}" style="height:48px;v-text-anchor:middle;width:${full ? 240 : vmlWidth(b.label, b.arrow, size)}px;" arcsize="50%" strokecolor="${primary ? bg : LINK}" strokeweight="${primary ? "0" : "1.5pt"}" fillcolor="${bg}"><w:anchorlock/><center style="color:${fg};font-family:Arial,Helvetica,sans-serif;font-size:${size}px;font-weight:bold;">${escapeHtml(b.label)}${b.arrow ? " &rarr;" : ""}</center></v:roundrect><![endif]--><!--[if !mso]><!-- -->`;
+    : `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${escapeAttr(href)}" style="height:48px;v-text-anchor:middle;width:${full ? 240 : vmlWidth(b.label, b.arrow, size)}px;" arcsize="50%" strokecolor="${accent}" strokeweight="${primary ? "0" : "1.5pt"}" fillcolor="${bg}"><w:anchorlock/><center style="color:${fg};font-family:Arial,Helvetica,sans-serif;font-size:${size}px;font-weight:bold;">${escapeHtml(b.label)}${b.arrow ? " &rarr;" : ""}</center></v:roundrect><![endif]--><!--[if !mso]><!-- -->`;
   const vmlEnd = isCanvas(c) ? "" : `<!--<![endif]-->`;
 
   const tableAlign = full ? "" : align === "left" ? "" : ` align="${align}"`;
@@ -217,6 +222,52 @@ function renderStep(b: Extract<Block, { type: "step" }>, c: Ctx): string {
   })}"><span${editable(c, "plain", "n")}>${escapeHtml(b.n)}</span></td></tr></table></td></tr>`;
 }
 
+function imageSrc(c: Ctx, src: string, publicUrl?: string): string {
+  return isCanvas(c)
+    ? (c.resolveSrc?.(src) ?? src)
+    : resolveImageUrl(src, publicUrl, c.baseUrl).url;
+}
+
+function renderBrand(b: BrandBlock, c: Ctx): string {
+  const align = b.style.align ?? "center";
+  const size = b.style.size ?? 16;
+  const color = b.style.color ?? role.heading;
+  const mark = `<img src="${escapeAttr(imageSrc(c, b.src))}" alt="${escapeAttr(b.alt)}" width="${b.markWidth}" style="${css({
+    display: "block",
+    border: 0,
+    width: px(b.markWidth),
+    height: "auto",
+  })}">`;
+  return `<tr><td${blockAttrs(c, b)} align="${align}" style="${css({ padding: cellPadding(b) })}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"${align === "left" ? "" : ` align="${align}"`} style="${css({ margin: align === "center" ? "0 auto" : undefined })}"><tr><td valign="middle" style="font-size:0;line-height:0;padding-right:8px;">${mark}</td><td valign="middle" style="${css({
+    "font-family": c.font,
+    "font-size": px(size),
+    "line-height": lh(size, 1.3),
+    "font-weight": b.style.weight ?? 600,
+    color,
+  })}"><span${editable(c, "plain", "label")}>${escapeHtml(b.label)}</span></td></tr></table></td></tr>`;
+}
+
+function renderIconBadge(b: IconBadgeBlock, c: Ctx): string {
+  const align = b.style.align ?? "left";
+  const s = b.size;
+  const icon = `<img src="${escapeAttr(imageSrc(c, b.src))}" alt="${escapeAttr(b.alt)}" width="${b.iconSize}" height="${b.iconSize}" style="${css({
+    display: "block",
+    border: 0,
+    margin: "0 auto",
+    width: px(b.iconSize),
+    height: px(b.iconSize),
+  })}">`;
+  return `<tr><td${blockAttrs(c, b)} align="${align}" style="${css({ padding: cellPadding(b) })}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"${align === "left" ? "" : ` align="${align}"`}><tr><td align="center" valign="middle" width="${s}" height="${s}" bgcolor="${b.bg}" style="${css({
+    width: px(s),
+    height: px(s),
+    "border-radius": px(s / 2),
+    "background-color": b.bg,
+    "font-size": 0,
+    "line-height": 0,
+    "text-align": "center",
+  })}">${icon}</td></tr></table></td></tr>`;
+}
+
 function renderDivider(b: Extract<Block, { type: "divider" }>, c: Ctx): string {
   const color = b.style.color ?? role.hairline;
   return `<tr><td${blockAttrs(c, b)} style="${css({ padding: cellPadding(b) })}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" style="${css({
@@ -262,6 +313,10 @@ function renderTopbar(b: Extract<Block, { type: "topbar" }>, c: Ctx): string {
     "line-height": lh(size, 1.4),
     color,
   });
+  if (!b.linkLabel.trim()) {
+    const align = b.style.align ?? "center";
+    return `<tr><td${blockAttrs(c, b)} align="${align}" style="${css({ padding: cellPadding(b), "text-align": align })}"><div style="${font};text-align:${align};"><span${editable(c, "plain", "text")}>${escapeHtml(b.text)}</span></div></td></tr>`;
+  }
   return `<tr><td${blockAttrs(c, b)} style="${css({ padding: cellPadding(b) })}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="left" valign="top" style="${font}"><span${editable(c, "plain", "text")}>${escapeHtml(b.text)}</span></td><td align="right" valign="top" style="${font};white-space:nowrap;padding-left:16px;"><a href="${escapeAttr(isSafeHref(b.linkHref) ? b.linkHref : "#")}" target="_blank" style="color:${color};text-decoration:underline;"><span${editable(c, "plain", "linkLabel")}>${escapeHtml(b.linkLabel)}</span></a></td></tr></table></td></tr>`;
 }
 
@@ -277,6 +332,10 @@ function renderBlock(b: Block, c: Ctx): string {
       return renderImage(b, c);
     case "step":
       return renderStep(b, c);
+    case "brand":
+      return renderBrand(b, c);
+    case "iconbadge":
+      return renderIconBadge(b, c);
     case "divider":
       return renderDivider(b, c);
     case "spacer":
@@ -294,10 +353,11 @@ function renderSection(s: Section, base: Ctx): string {
   const n = s.cells.length;
   const widths = sectionWidths(s);
   const inner = CONTAINER_WIDTH - 2 * s.style.padX;
+  const gap = s.style.gap ?? GUTTER;
   const cells = s.cells
     .map((blocks, i) => {
-      const padL = n > 1 && i > 0 ? GUTTER / 2 : 0;
-      const padR = n > 1 && i < n - 1 ? GUTTER / 2 : 0;
+      const padL = n > 1 && i > 0 ? gap / 2 : 0;
+      const padR = n > 1 && i < n - 1 ? gap / 2 : 0;
       const avail = Math.floor((inner * widths[i]) / 100 - padL - padR);
       const ctx: Ctx = { ...base, avail };
       const rows = blocks.length
@@ -317,8 +377,11 @@ function renderSection(s: Section, base: Ctx): string {
     isCanvas(base) && base.selectedId === s.id ? ` data-selected="true"` : "";
   const secAttr = isCanvas(base) ? ` data-section-id="${s.id}"${sel}` : "";
   const pxClass = s.style.padX > MOBILE_PAD_X ? ` class="px"` : "";
+  const rt = s.style.radiusTop ?? 0;
+  const rb = s.style.radiusBottom ?? 0;
   return `<tr><td${secAttr}${pxClass} bgcolor="${s.style.bg}" style="${css({
     "background-color": s.style.bg,
+    "border-radius": rt || rb ? `${px(rt)} ${px(rt)} ${px(rb)} ${px(rb)}` : undefined,
     padding: `${px(s.style.padTop)} ${px(s.style.padX)} ${px(s.style.padBottom)} ${px(s.style.padX)}`,
   })}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cells}</tr></table></td></tr>`;
 }
@@ -368,8 +431,8 @@ export function renderEmail(t: Template, opts: RenderOptions): string {
   const preheader = settings.preheader.trim()
     ? `<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${escapeHtml(settings.preheader)}${"&zwnj;&nbsp;".repeat(40)}</div>`
     : "";
-  const fontLink =
-    settings.font === "inter" ? `<link href="${INTER_LINK}" rel="stylesheet">` : "";
+  const fontHref = fontStacks[settings.font]?.link ?? "";
+  const fontLink = fontHref ? `<link href="${fontHref}" rel="stylesheet">` : "";
   const bg = settings.pageBg;
 
   return `<!DOCTYPE html>

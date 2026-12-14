@@ -12,6 +12,8 @@ export interface BlockStyle {
   letterSpacing?: number;
   padTop?: number;
   padBottom?: number;
+  /** Upper-case the text (for small eyebrow labels). */
+  uppercase?: boolean;
 }
 
 interface BlockBase {
@@ -42,6 +44,8 @@ export interface ButtonBlock extends BlockBase {
   icon?: string;
   /** Fill the column width instead of hugging the label. */
   fullWidth: boolean;
+  /** Button colour (fill for primary, outline and label for secondary). Defaults to the brand button colour. */
+  accent?: string;
 }
 
 export interface ImageBlock extends BlockBase {
@@ -62,6 +66,28 @@ export interface StepBlock extends BlockBase {
   /** The number shown in the circle. */
   n: string;
   size: number;
+  bg: string;
+}
+
+/** Logo mark with the brand name beside it, centred by default. */
+export interface BrandBlock extends BlockBase {
+  type: "brand";
+  src: string;
+  alt: string;
+  label: string;
+  /** Width of the mark in px. */
+  markWidth: number;
+}
+
+/** An icon centred in a filled circle. */
+export interface IconBadgeBlock extends BlockBase {
+  type: "iconbadge";
+  src: string;
+  alt: string;
+  /** Circle diameter in px. */
+  size: number;
+  /** Icon width in px. */
+  iconSize: number;
   bg: string;
 }
 
@@ -92,6 +118,8 @@ export type Block =
   | ButtonBlock
   | ImageBlock
   | StepBlock
+  | BrandBlock
+  | IconBadgeBlock
   | DividerBlock
   | SpacerBlock
   | LinkRowBlock
@@ -105,6 +133,11 @@ export interface SectionStyle {
   padBottom: number;
   padX: number;
   valign: "top" | "middle";
+  /** Rounded top / bottom corners in px (ignored by Outlook desktop). */
+  radiusTop?: number;
+  radiusBottom?: number;
+  /** Space between columns in px. Default 16. */
+  gap?: number;
 }
 
 export interface Section {

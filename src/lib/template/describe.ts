@@ -7,6 +7,8 @@ export const BLOCK_NAMES: Record<Block["type"], string> = {
   button: "Button",
   image: "Image",
   step: "Step number",
+  brand: "Logo",
+  iconbadge: "Icon",
   divider: "Divider",
   spacer: "Spacer",
   linkrow: "Links",
@@ -27,6 +29,10 @@ export function describeBlock(b: Block): string {
       return clip(b.alt || b.src.split("/").pop() || "Image");
     case "step":
       return `Step ${b.n}`;
+    case "brand":
+      return clip(b.label);
+    case "iconbadge":
+      return clip(b.src.split("/").pop() ?? "");
     case "linkrow":
       return clip(b.links.map((l) => l.label).join(", "));
     case "topbar":

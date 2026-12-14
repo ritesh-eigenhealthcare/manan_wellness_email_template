@@ -6,8 +6,14 @@ import { runChecks } from "./checks";
 const check = (t = createDoctorInvitation()) => runChecks(t, renderEmail(t, { mode: "export" }));
 
 describe("runChecks", () => {
-  it("groups local-image problems into a single error until a base URL is set", () => {
-    const issues = check();
+  it("has no image problems by default: the deployed site hosts the assets", () => {
+    expect(check().some((i) => i.id === "local-images" || i.id.startsWith("img-"))).toBe(false);
+  });
+
+  it("groups local-image problems into a single error when no base URL is set", () => {
+    const t = createDoctorInvitation();
+    t.settings.imageBaseUrl = "";
+    const issues = check(t);
     expect(issues.filter((i) => i.id === "local-images")).toHaveLength(1);
     expect(issues.filter((i) => i.id.startsWith("img-"))).toHaveLength(0);
   });
@@ -35,9 +41,13 @@ describe("runChecks", () => {
 
   it("flags an uploaded image without a public URL", () => {
     const t = createDoctorInvitation();
-    const img = t.sections[1].cells[0].find((b) => b.type === "image")!;
+    const img = t.sections.find((s) => s.name === "Illustration")!.cells[0].find((b) => b.type === "image")!;
     if (img.type === "image") img.src = "idb:img_1";
     expect(check(t).some((i) => i.severity === "error" && i.targetId === img.id)).toBe(true);
+  });
+
+  it("does not ask for a link on a top bar that has none", () => {
+    expect(check().some((i) => i.message.includes("View in browser"))).toBe(false);
   });
 
   it("flags links that still point at #", () => {

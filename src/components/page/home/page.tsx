@@ -16,13 +16,18 @@ import {
 } from "@/lib/storage/templates";
 import type { Template } from "@/lib/template/types";
 
-const SEEDED_KEY = "manan-email-seeded";
+// Bump this when the default doctor invitation is redrawn. On the next visit the old default
+// saved in this browser is deleted and the new one is saved in its place.
+const SEEDED_KEY = "manan-email-seeded-v3";
+const DEFAULT_NAME = "Doctor invitation";
 
 // One shared promise so React's double-invoked dev effect cannot seed twice.
 let seeding: Promise<void> | undefined;
 function seedOnce(): Promise<void> {
   return (seeding ??= (async () => {
-    if (!localStorage.getItem(SEEDED_KEY) && (await store.list()).length === 0) {
+    if (!localStorage.getItem(SEEDED_KEY)) {
+      const old = (await store.list()).filter((t) => t.name === DEFAULT_NAME);
+      await Promise.all(old.map((t) => store.remove(t.id)));
       await createFromDefault();
     }
     localStorage.setItem(SEEDED_KEY, "1");

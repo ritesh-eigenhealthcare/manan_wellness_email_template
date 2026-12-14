@@ -3,6 +3,7 @@ import { createDoctorInvitation } from "@/lib/template/doctor-invitation";
 import { renderEmail } from "./render-email";
 
 const t = createDoctorInvitation();
+const section = (name: string) => t.sections.find((s) => s.name === name)!;
 
 describe("renderEmail (export)", () => {
   const html = renderEmail(t, { mode: "export" });
@@ -22,7 +23,7 @@ describe("renderEmail (export)", () => {
   it("emits bulletproof buttons with an Outlook VML fallback", () => {
     expect(html).toContain("<v:roundrect");
     expect(html).toContain("border-radius:999px");
-    expect(html).toContain('bgcolor="#277E3E"');
+    expect(html).toContain('bgcolor="#34A853"');
   });
   it("renders the hidden preheader", () => {
     expect(html).toContain("mso-hide:all");
@@ -31,18 +32,39 @@ describe("renderEmail (export)", () => {
     expect(html).toContain("@media only screen and (max-width:480px)");
     expect(html).toContain('class="stack');
   });
-  it("leaves local images unresolved until a base URL is set, then absolute", () => {
-    expect(html).toContain('src="/images/manan-logo.png"');
+  it("points local images at the deployed site by default", () => {
+    expect(html).toContain('src="https://manan-wellness-email-template.vercel.app/images/illustration-manan.png"');
+    expect(html).toContain('src="https://manan-wellness-email-template.vercel.app/images/icons/mic.png"');
+    expect(html).not.toContain('src="/images');
+  });
+  it("leaves local images relative when no base URL is set, and honours a custom one", () => {
+    const bare = renderEmail({ ...t, settings: { ...t.settings, imageBaseUrl: "" } }, { mode: "export" });
+    expect(bare).toContain('src="/images/manan-mark-green.png"');
     const hosted = renderEmail(
-      { ...t, settings: { ...t.settings, imageBaseUrl: "https://cdn.test" } },
+      { ...t, settings: { ...t.settings, imageBaseUrl: "https://cdn.test/" } },
       { mode: "export" },
     );
-    expect(hosted).toContain('src="https://cdn.test/images/manan-logo.png"');
-    expect(hosted).not.toContain('src="/images');
+    expect(hosted).toContain('src="https://cdn.test/images/manan-mark-green.png"');
+  });
+  it("links the buttons to the onboarding guide and WhatsApp", () => {
+    expect(html).toContain('href="https://mananwellness-alpha.web.app/blog/doctor-onboarding-guide"');
+    expect(html).toContain('href="https://wa.me/918269119798"');
+    expect(html).toContain("WhatsApp: +91 82691 19798");
+  });
+  it("renders the eyebrow, rounded sections, brand mark and icon badges", () => {
+    expect(html).toContain("text-transform:uppercase");
+    expect(html).toContain("border-radius:24px 24px 0px 0px");
+    expect(html).toContain("border-radius:0px 0px 24px 24px");
+    expect(html).toContain("Manan Wellness</span>");
+    expect(html).toContain('width="48" height="48" bgcolor="#F0F3F6"');
+  });
+  it("centres the top bar text when there is no link", () => {
+    expect(html).not.toContain("View in browser");
+    expect(html).toContain("text-align:center;");
   });
   it("escapes plain-text fields", () => {
     const evil = structuredClone(t);
-    const h = evil.sections[1].cells[0].find((b) => b.type === "heading")!;
+    const h = evil.sections.find((s) => s.name === "Hero")!.cells[0].find((b) => b.type === "heading")!;
     if (h.type === "heading") h.text = `<img src=x onerror=alert(1)>`;
     const out = renderEmail(evil, { mode: "export" });
     expect(out).not.toContain("<img src=x");
@@ -55,7 +77,7 @@ describe("renderEmail (export)", () => {
 
 describe("renderEmail (canvas)", () => {
   it("adds block ids, editable markers and selection", () => {
-    const first = t.sections[1];
+    const first = section("Hero");
     const heading = first.cells[0].find((b) => b.type === "heading")!;
     const html = renderEmail(t, { mode: "canvas", selectedId: heading.id });
     expect(html).toContain(`data-block-id="${heading.id}" data-selected="true"`);
@@ -67,6 +89,6 @@ describe("renderEmail (canvas)", () => {
       mode: "canvas",
       resolveSrc: (s) => `blob:${s}`,
     });
-    expect(html).toContain('src="blob:/images/manan-logo.png"');
+    expect(html).toContain('src="blob:/images/manan-mark-green.png"');
   });
 });

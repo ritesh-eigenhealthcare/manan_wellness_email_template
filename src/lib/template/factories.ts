@@ -6,6 +6,8 @@ import type {
   DividerBlock,
   HeadingBlock,
   ImageBlock,
+  BrandBlock,
+  IconBadgeBlock,
   LinkRowBlock,
   Section,
   SectionStyle,
@@ -62,13 +64,43 @@ export const image = (
   ...opts,
 });
 
-export const step = (n: string): StepBlock => ({
+export const step = (n: string, bg: string = role.buttonBg): StepBlock => ({
   id: newId("blk"),
   type: "step",
   n,
   size: 40,
-  bg: role.buttonBg,
+  bg,
   style: { padBottom: 16 },
+});
+
+export const brand = (
+  src: string,
+  label: string,
+  opts: Partial<Omit<BrandBlock, "id" | "type" | "src" | "label">> = {},
+): BrandBlock => ({
+  id: newId("blk"),
+  type: "brand",
+  src,
+  alt: label,
+  label,
+  markWidth: 32,
+  style: {},
+  ...opts,
+});
+
+export const iconBadge = (
+  src: string,
+  opts: Partial<Omit<IconBadgeBlock, "id" | "type" | "src">> = {},
+): IconBadgeBlock => ({
+  id: newId("blk"),
+  type: "iconbadge",
+  src,
+  alt: "",
+  size: 48,
+  iconSize: 24,
+  bg: palette.surface.lightActive,
+  style: { padBottom: 20 },
+  ...opts,
 });
 
 export const divider = (): DividerBlock => ({
@@ -160,6 +192,8 @@ export const blockPresets: BlockPreset[] = [
       ]),
   },
   { type: "step", label: "Step number", make: () => step("1") },
+  { type: "brand", label: "Logo and name", make: () => brand("/images/manan-mark-green.png", "Manan Wellness") },
+  { type: "iconbadge", label: "Icon in circle", make: () => iconBadge("/images/icons/person.png") },
 ];
 
 export interface SectionPreset {
@@ -280,7 +314,7 @@ export const sectionPresets: SectionPreset[] = [
         "Footer",
         [
           [
-            image("/images/manan-logo.png", "Manan Wellness", { width: 40, style: { padBottom: 16 } }),
+            image("/images/manan-mark-grey.png", "Manan Wellness", { width: 40, style: { padBottom: 16 } }),
             text("[Postal address of the clinic or company]", { size: 12, color: role.meta, lineHeight: 1.5, padBottom: 8 }),
             linkRow(
               [

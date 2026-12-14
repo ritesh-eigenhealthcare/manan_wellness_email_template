@@ -44,7 +44,7 @@ export function SettingsFields({ template }: { template: Template }) {
           <Segmented<FontKey>
             value={s.font}
             onChange={(v) => set("font", v)}
-            options={(Object.keys(fontStacks) as FontKey[]).map((k) => ({ value: k, label: fontStacks[k].label.split(" ")[0] }))}
+            options={(Object.keys(fontStacks) as FontKey[]).map((k) => ({ value: k, label: fontStacks[k].short }))}
           />
         </Field>
         <Field label="Page background">

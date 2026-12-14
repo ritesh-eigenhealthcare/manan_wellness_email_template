@@ -151,18 +151,20 @@ The Figma ramp runs from Lighter to Dark:active. Read the Normal step as the **i
 |---|---|---|
 | Page background (outside the card) | Surface Normal | `#F9FAFB` |
 | Email card / content background | White | `#FFFFFF` |
-| Soft section band ("How it works") | Green Light | `#EBF6EE` |
-| Footer band | Surface Normal | `#F9FAFB` |
+| Soft section band ("How it works") | Surface Normal:hover | `#F2F4F7` |
+| Footer band | Surface Normal:hover | `#F2F4F7` |
+| Illustration frame | Surface White:active | `#F5F7F9` |
+| Icon circle | Surface Light:active | `#F0F3F6` |
 | Headings | Grey Normal (ink) | `#0C0E12` |
 | Heading on a green band | Green Darker | `#123B1D` |
 | Body text | Grey Light:active | `#616265` |
 | Secondary / meta text (preheader, footer) | Grey Light:hover | `#7C7D7F` |
-| Primary button background | Green Dark | `#277E3E` (see 2.3) |
+| Primary button background | Green Dark by default; the doctor invitation uses Green Normal `#34A853` to match the reference (see 2.3) |
 | Primary button text | White | `#FFFFFF` |
 | Secondary button border and text | Green Dark | `#277E3E` |
 | Links | Green Dark | `#277E3E`, underlined |
 | Feature icons | Green Normal | `#34A853` |
-| Step number circle | Green Dark, white numeral | `#277E3E` |
+| Step number circle | Green Dark by default, Green Normal in the doctor invitation; white numeral | `#277E3E` / `#34A853` |
 | Divider / hairline | Surface Normal:active | `#EBEEF2` |
 | Error / warning (system emails only) | Red Normal / Light | `#EA4335` / `#FDECEB` |
 
@@ -172,7 +174,7 @@ Blue, Purple and Yellow are accents and are **not** used for UI chrome in email.
 
 Contrast ratios are printed on every swatch in the Figma kit.
 
-- **White text on Green Normal `#34A853` is only 3.06:1 and fails AA for normal text.** Use **Green Dark `#277E3E`** (about 5:1 or better) for any button or badge that carries white text. If a design uses `#34A853` for a button for brand reasons, the label must be bold and at least 18px, which counts as large text (3:1 minimum).
+- **White text on Green Normal `#34A853` is only 3.06:1 and fails AA for normal text.** Use **Green Dark `#277E3E`** (about 5:1 or better) for any button or badge that carries white text. The doctor invitation uses `#34A853` on its buttons and number circles to match the reference. The editor flags this as a contrast warning (not a blocker) in the export checks. Each button has its own colour setting, so it can be switched back to Green Dark in one click.
 - Body text on white must be Grey Light:active `#616265` or darker (about 6:1).
 - Do not use Grey Lighter `#929394` for text that has to be read. It is for decoration and disabled states only.
 - Text on a Green Light band must be Green Darker or ink, not green Normal.
@@ -198,19 +200,21 @@ Sizes were fitted to `reference/doctor_invitation_mail_ref.png` by matching text
 
 | Role | Size | Weight | Line-height | Colour | Notes |
 |---|---|---|---|---|---|
-| Hero heading (H1) | 42px (32px on mobile) | 600 | 1.25 | ink | Tight letter-spacing: `-0.02em`. Left-aligned. |
+| Eyebrow | 12px | 600 | 1.4 | Green Dark | Upper case, `0.08em` letter-spacing, centred, above the H1 (the only upper-case text) |
+| Hero heading (H1) | 34px (28px on mobile) | 600 | 1.25 | ink | Tight letter-spacing: `-0.02em`. Centred in the hero. |
 | Section heading (H2) | 28px | 600 | 1.25 | ink or Green Darker | e.g. "Why join Manan", "How it works" |
-| Closing heading (H2, centred) | 36px (28px on mobile) | 600 | 1.25 | ink | e.g. "Ready when you are" |
+| Closing heading (H2, centred) | 32px (28px on mobile) | 600 | 1.25 | ink | e.g. "Ready when you are" |
 | Card title (H3) | 18px | 600 | 1.3 | ink | e.g. "Reach patients" |
-| Lead paragraph | 18px | 400 | 1.5 | Grey Light:active | Under the hero heading |
+| Lead paragraph | 16px | 400 | 1.6 | Grey Light:active | Under the hero heading, centred |
+| Feature subtitle | 14px | 600 | 1.4 | Green Dark | Under a feature title |
 | Body | 16px | 400 | 1.55 | Grey Light:active | Greeting and intro paragraphs |
-| Card body | 15px | 400 | 1.5 | Grey Light:active | Short text in 3-column cards |
+| Card body | 15px | 400 | 1.55 | Grey Light:active | Text in feature and step columns |
 | Button label | 16px | 500 | 1 | White / Green Dark | |
-| Meta / preheader | 12px | 400 | 1.4 | Grey Light:hover | "View in browser" |
+| Meta / preheader | 12px | 400 | 1.4 | Grey Light:hover | Preheader line, centred |
 | Footer | 12px | 400 | 1.5 | Grey Light:hover | Links in Green Dark |
 
-- Sentence case everywhere. No all-caps and no title case in headings.
-- Left-align text. Centre only the closing call-to-action block.
+- Sentence case everywhere, except the eyebrow label. No title case in headings.
+- Left-align text in the body. Centre the hero and the closing call-to-action block.
 - Keep headings to two lines at the 600px width.
 - Minimum body size is 14px. Footer and legal text may go to 12px.
 
@@ -222,12 +226,12 @@ Sizes were fitted to `reference/doctor_invitation_mail_ref.png` by matching text
 
 - **Container:** 600px wide, centred. On screens under 620px it becomes fluid at 100% width.
 - **Outer background:** Surface Normal `#F9FAFB`. The content sits in a **white** card on top of it.
-- **Inner padding:** 40px left and right on desktop, 24px on mobile. 
+- **Inner padding:** 40px left and right on desktop (48px in the hero), 24px on mobile.
 - **Spacing unit:** 8px. Use 8, 16, 24, 32, 40, 48 and 64 only.
 - **Corner radius:**
   - Buttons: full pill (`border-radius: 999px`).
-  - Illustration frame: 26px (matches the illustration spec).
-  - Cards and bands are full-bleed rectangles with no radius.
+  - The card has rounded ends: the illustration frame has 24px top corners and the footer has 24px bottom corners. Bands in between are square. Outlook for Windows ignores corner radius and shows square corners.
+  - The illustration art itself has a 26px radius (matches the illustration spec).
 
 ### 4.2 Section order (invitation pattern)
 
@@ -235,19 +239,22 @@ This is the approved layout from `doctor_invitation_mail_ref.png`. Reuse the ord
 
 | # | Section | Background | Content |
 |---|---|---|---|
-| 1 | Preheader bar | Surface | Short preview text on the left, "View in browser" link on the right (12px) |
-| 2 | Hero | White | Logo, H1, lead paragraph, one primary button. 48px top padding. |
-| 3 | Illustration | Surface | `illustration-manan.png`, centred, full width, 26px radius |
-| 4 | Greeting | White | "Dear Dr. [Last name]," in 600 weight, then 1 short paragraph |
-| 5 | Benefits | White | H2 and 3 columns: icon, title, one-sentence description |
-| 6 | Process | Green Light | H2 and 3 numbered steps: number circle, title, description |
-| 7 | Closing CTA | White | Centred H2, one line of text, primary and secondary buttons side by side, fallback plain-text links under each |
-| 8 | Signature | White | "Warm regards," then sender name in 600 weight, role, phone or WhatsApp. Then the company line and the confidentiality line in 600 weight. |
-| 9 | Footer | Surface | Small logo and domain, partnerships email and postal address, Privacy Policy and Terms of Service links, reason-for-receiving line, Unsubscribe |
+| 1 | Preheader | Page | One line of preview text, centred, 12px, no link |
+| 2 | Brand | Page | Green logo mark and "Manan Wellness", centred |
+| 3 | Illustration | Surface White:active | `illustration-manan.png` at its natural 380px width, centred, 40px above and below, 24px top corners |
+| 4 | Hero | White | Eyebrow "Invitation for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
+| 5 | Greeting | White | "Dear Dr. [Last name]," in 600 weight, then one short paragraph |
+| 6 | Benefits | White | H2, then a 2 x 2 grid (32px gap): icon in a circle, title, green subtitle, description |
+| 7 | Process | Surface Normal:hover | H2 and 3 numbered steps: number circle, title, description |
+| 8 | Closing CTA | White | Centred H2 and one line of text. "Join Manan" (primary, arrow) and "Chat on WhatsApp" (secondary, chat icon) side by side |
+| 9 | Signature | White | "Warm regards," then sender name in 600 weight, role, WhatsApp number. Then the company line and the confidentiality line in 600 weight. |
+| 10 | Footer | Surface Normal:hover | Grey logo mark and domain, partnerships email and postal address, Privacy Policy and Terms of Service links, reason-for-receiving line, Unsubscribe. 24px bottom corners |
+
+The onboarding guide link is `https://mananwellness-alpha.web.app/blog/doctor-onboarding-guide`. WhatsApp links use `https://wa.me/<country code + number>`.
 
 ### 4.3 Columns
 
-- Three-column blocks (benefits, steps) are three equal cells on desktop, with 16px gutters.
+- Multi-column blocks are equal cells on desktop. Steps use three columns with 16px gutters. The benefits grid uses two columns with 32px gutters.
 - On mobile (under 480px) they **stack to one column**, with 24px between items.
 - Each item is left-aligned. Never centre the text in a column.
 
@@ -281,7 +288,7 @@ All buttons are **pill shaped**, 48px tall, with 24–32px horizontal padding an
 - One primary button per section. At most one primary and one secondary side by side.
 - Build buttons as **bulletproof buttons**: a table cell with `bgcolor` and a padded `<a>`, with `mso` fallbacks. Don't use `<button>` or an image.
 - Button labels are short and start with a verb: "Read the onboarding guide", "Join Manan".
-- Put a plain-text fallback link under any button that matters ("Or open mananwellness-alpha.web.app/…"). Style it at 13px in Green Dark, underlined, centred under the button.
+- Optionally put a plain-text fallback link under a button that matters. Style it at 13px in Green Dark, underlined, centred under the button. The doctor invitation leaves these out.
 
 ### 5.3 Feature item (benefits)
 

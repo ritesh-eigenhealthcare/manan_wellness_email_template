@@ -13,7 +13,7 @@ import {
   TextInput,
   Toggle,
 } from "@/components/ui/fields";
-import { type } from "@/lib/design/tokens";
+import { role, type } from "@/lib/design/tokens";
 import { resolveImageUrl } from "@/lib/email/resolve-image-url";
 import { saveUpload } from "@/lib/storage/asset-urls";
 import type { Block, BlockStyle } from "@/lib/template/types";
@@ -176,6 +176,14 @@ export function BlockFields({ block }: { block: Block }) {
             <Button size="sm" variant="ghost" onClick={() => formatSelection("unlink")}>
               Remove link from selection
             </Button>
+            <Toggle
+              label="Small capitals label (upper case, spaced)"
+              checked={!!block.style.uppercase}
+              onChange={(v) => {
+                setStyle(patch, "uppercase", v || undefined);
+                setStyle(patch, "letterSpacing", v ? 0.08 : undefined);
+              }}
+            />
           </Group>
           <TypeFields block={block} patch={patch} defaults={{ size: type.body.size, weight: 400, color: type.body.color }} />
         </>
@@ -198,6 +206,9 @@ export function BlockFields({ block }: { block: Block }) {
                 { value: "secondary", label: "Secondary" },
               ]}
             />
+          </Field>
+          <Field label="Button colour">
+            <ColorField value={block.accent ?? role.buttonBg} onChange={(v) => set("accent", v)} />
           </Field>
           <Toggle label="Arrow after label" checked={block.arrow} onChange={(v) => set("arrow", v)} />
           <Toggle label="Fill the column width" checked={block.fullWidth} onChange={(v) => set("fullWidth", v)} />
@@ -271,6 +282,41 @@ export function BlockFields({ block }: { block: Block }) {
           </Field>
           <Field label="Link (optional)">
             <TextInput value={block.href ?? ""} onChange={(v) => set("href", v.trim(), true)} placeholder="https://" />
+          </Field>
+        </Group>
+      )}
+
+      {block.type === "brand" && (
+        <Group title="Logo and name">
+          <p className="text-xs text-meta">Click the name on the canvas to edit it.</p>
+          <Field label="Logo image address" hint="A hosted https:// image, or a local asset path.">
+            <TextInput value={block.src} commitOnBlur onChange={(v) => v.trim() && set("src", v.trim())} />
+          </Field>
+          <Field label="Logo width">
+            <NumberInput value={block.markWidth} min={16} max={120} onChange={(v) => set("markWidth", v, true)} />
+          </Field>
+          <Field label="Alignment">
+            <AlignControl value={block.style.align ?? "center"} onChange={(v) => setStyle(patch, "align", v)} />
+          </Field>
+        </Group>
+      )}
+
+      {block.type === "iconbadge" && (
+        <Group title="Icon in circle">
+          <Field label="Icon address" hint="A hosted https:// image, or a local asset path such as /images/icons/mic.png.">
+            <TextInput value={block.src} commitOnBlur onChange={(v) => v.trim() && set("src", v.trim())} />
+          </Field>
+          <Field label="Circle colour">
+            <ColorField value={block.bg} onChange={(v) => set("bg", v)} />
+          </Field>
+          <Field label="Circle size">
+            <NumberInput value={block.size} min={32} max={96} onChange={(v) => set("size", v, true)} />
+          </Field>
+          <Field label="Icon size">
+            <NumberInput value={block.iconSize} min={12} max={64} onChange={(v) => set("iconSize", v, true)} />
+          </Field>
+          <Field label="Alignment">
+            <AlignControl value={block.style.align ?? "left"} onChange={(v) => setStyle(patch, "align", v)} />
           </Field>
         </Group>
       )}
@@ -365,9 +411,19 @@ export function BlockFields({ block }: { block: Block }) {
         <>
           <Group title="Top bar">
             <p className="text-xs text-meta">Click the words on the canvas to edit them.</p>
-            <Field label="“View in browser” link">
-              <TextInput value={block.linkHref} onChange={(v) => set("linkHref", v, true)} placeholder="https://" />
+            <Field label="Link text" hint="Leave empty to show the text on its own, centred.">
+              <TextInput value={block.linkLabel} onChange={(v) => set("linkLabel", v, true)} placeholder="View in browser" />
             </Field>
+            {block.linkLabel.trim() && (
+              <Field label="Link address">
+                <TextInput value={block.linkHref} onChange={(v) => set("linkHref", v, true)} placeholder="https://" />
+              </Field>
+            )}
+            {!block.linkLabel.trim() && (
+              <Field label="Alignment">
+                <AlignControl value={block.style.align ?? "center"} onChange={(v) => setStyle(patch, "align", v)} />
+              </Field>
+            )}
           </Group>
         </>
       )}

@@ -11,7 +11,7 @@ export function SectionFields({ section }: { section: Section }) {
   const setColumns = useEditorStore((s) => s.setSectionColumns);
   const dup = useEditorStore((s) => s.duplicateSection);
   const del = useEditorStore((s) => s.deleteSection);
-  const style = (key: keyof Section["style"], v: string | number) =>
+  const style = (key: keyof Section["style"], v: string | number | undefined) =>
     update(
       section.id,
       (s) => {
@@ -41,6 +41,11 @@ export function SectionFields({ section }: { section: Section }) {
           />
         </Field>
         {section.columns > 1 && (
+          <Field label="Space between columns">
+            <NumberInput value={section.style.gap ?? 16} min={0} max={64} onChange={(v) => style("gap", v)} />
+          </Field>
+        )}
+        {section.columns > 1 && (
           <Field label="Vertical alignment">
             <Segmented
               value={section.style.valign}
@@ -65,6 +70,14 @@ export function SectionFields({ section }: { section: Section }) {
         </Field>
         <Field label="Space at the sides" hint="On mobile this becomes 24px.">
           <NumberInput value={section.style.padX} min={0} max={80} onChange={(v) => style("padX", v)} />
+        </Field>
+      </Group>
+      <Group title="Rounded corners">
+        <Field label="Top corners" hint="Not shown in Outlook for Windows, which keeps square corners.">
+          <NumberInput value={section.style.radiusTop ?? 0} min={0} max={48} onChange={(v) => style("radiusTop", v || undefined)} />
+        </Field>
+        <Field label="Bottom corners">
+          <NumberInput value={section.style.radiusBottom ?? 0} min={0} max={48} onChange={(v) => style("radiusBottom", v || undefined)} />
         </Field>
       </Group>
       <div className="flex gap-2 px-4 py-4">
