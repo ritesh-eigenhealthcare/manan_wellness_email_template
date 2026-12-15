@@ -26,7 +26,7 @@ describe("runChecks", () => {
 
   it("flags leftover [placeholders]", () => {
     const messages = check().map((i) => i.message);
-    expect(messages.some((m) => m.includes("[Last name]"))).toBe(true);
+    expect(messages.some((m) => m.includes("[Sender name]"))).toBe(true);
   });
 
   it("finds the unsubscribe link in the default footer", () => {

@@ -206,7 +206,6 @@ Sizes were fitted to `reference/doctor_invitation_mail_ref.png` by matching text
 | Closing heading (H2, centred) | 32px (28px on mobile) | 600 | 1.25 | ink | e.g. "Ready when you are" |
 | Card title (H3) | 18px | 600 | 1.3 | ink | e.g. "Reach patients" |
 | Lead paragraph | 16px | 400 | 1.6 | Grey Light:active | Under the hero heading, centred |
-| Feature subtitle | 14px | 600 | 1.4 | Green Dark | Under a feature title |
 | Body | 16px | 400 | 1.55 | Grey Light:active | Greeting and intro paragraphs |
 | Card body | 15px | 400 | 1.55 | Grey Light:active | Text in feature and step columns |
 | Button label | 16px | 500 | 1 | White / Green Dark | |
@@ -243,8 +242,8 @@ This is the approved layout from `doctor_invitation_mail_ref.png`. Reuse the ord
 | 2 | Brand | Page | Green logo mark and "Manan Wellness", centred |
 | 3 | Illustration | Surface White:active | `illustration-manan.png` at its natural 380px width, centred, 40px above and below, 24px top corners |
 | 4 | Hero | White | Eyebrow "Invitation for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
-| 5 | Greeting | White | "Dear Dr. [Last name]," in 600 weight, then one short paragraph |
-| 6 | Benefits | White | H2, then a 2 x 2 grid (32px gap): icon in a circle, title, green subtitle, description |
+| 5 | Intro | White | One short paragraph that starts "We at Manan Wellness…", with no salutation and no sender introduction |
+| 6 | Benefits | White | H2, then a 2 x 2 grid (32px gap): icon in a circle, title, short description. No subtitle. |
 | 7 | Process | Surface Normal:hover | H2 and 3 numbered steps: number circle, title, description |
 | 8 | Closing CTA | White | Centred H2 and one line of text. "Join Manan" (primary, arrow) and "Chat on WhatsApp" (secondary, chat icon) side by side |
 | 9 | Signature | White | "Warm regards," then sender name in 600 weight, role, WhatsApp number. Then the company line and the confidentiality line in 600 weight. |
@@ -293,7 +292,7 @@ All buttons are **pill shaped**, 48px tall, with 24–32px horizontal padding an
 ### 5.3 Feature item (benefits)
 
 - 24px Material Symbols icon in Green Normal `#34A853`, as a PNG (see 6).
-- 8–16px below it: H3 title (18px, 600), then a 15px description of at most 12 words.
+- 8–16px below it: H3 title (18px, 600), then a 15px description of one or two short sentences. No subtitle line.
 
 ### 5.4 Step item (process)
 

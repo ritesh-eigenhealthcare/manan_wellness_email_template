@@ -28,12 +28,11 @@ const body = (size = 15) => ({ size, lineHeight: 1.55, padBottom: 0 }) as const;
 const BUTTON_GREEN = palette.green.normal;
 const stepTitleColor = palette.green.darkHover;
 
-/** One cell of the "Why join Manan" grid: icon, title, green subtitle, description. */
-function feature(icon: string, title: string, subtitle: string, description: string): Block[] {
+/** One cell of the "Why join Manan" grid: icon, title, short description. */
+function feature(icon: string, title: string, description: string): Block[] {
   return [
     iconBadge(`/images/icons/${icon}.png`),
     heading(title, 3, { padBottom: 8 }),
-    text(subtitle, { size: 14, weight: 600, color: role.link, lineHeight: 1.4, padBottom: 12 }),
     text(description, body()),
   ];
 }
@@ -102,13 +101,12 @@ export function createDoctorInvitation(): Template {
         { padTop: 48, padBottom: 48, padX: 48 },
       ),
       section(
-        "Greeting",
+        "Intro",
         [
           [
-            text("<b>Dear Dr. [Last name],</b>", { color: role.heading, padBottom: 8 }),
             text(
-              "I'm [sender name], [role] at Manan Wellness. We're building a team of caring doctors for patients with depression, anxiety, sleep and stress concerns, and we'd love you to be one of them.",
-              { lineHeight: 1.65, padBottom: 0 },
+              "We at Manan Wellness are building a team of caring doctors for patients with depression, anxiety, sleep and stress concerns, and we'd love you to be one of them.",
+              { size: 17, lineHeight: 1.6, padBottom: 0 },
             ),
           ],
         ],
@@ -122,16 +120,14 @@ export function createDoctorInvitation(): Template {
         "Why join, row 1",
         [
           feature(
-            "mic",
-            "AI Scribe",
-            "Simplified clinical documentation",
-            "Focus on your patients while AI Scribe helps manage consultation documentation. It converts consultation conversations into structured clinical notes, including key observations, findings, diagnoses, and treatment plans. You can review and edit the generated notes before saving them.",
+            "videocam",
+            "In-app video consultations",
+            "Consult patients over secure video, right inside the Manan app. No links or extra tools needed.",
           ),
           feature(
-            "description",
-            "Customisable Prescription",
-            "Easy prescription management",
-            "Create and manage digital prescriptions with ease. Add medications, dosages, instructions, and other treatment details according to your clinical requirements. Customise prescriptions to suit individual patient needs and generate them conveniently.",
+            "mic",
+            "AI scribe and prescription",
+            "AI Scribe turns your consultation into clinical notes. Create and send digital prescriptions in a few taps.",
           ),
         ],
         { padTop: 0, padBottom: 40, gap: 32 },
@@ -141,15 +137,13 @@ export function createDoctorInvitation(): Template {
         [
           feature(
             "calendar-month",
-            "Automated Scheduling",
-            "Manage your availability",
-            "Manage your consultation availability in just a few steps. Set appointment durations, breaks between sessions, consultation charges, and available time slots. Patients can book appointments based on your availability, making scheduling more organised and convenient.",
+            "Automated follow-up scheduling",
+            "Set your availability once. Patients book open slots, and follow-ups are scheduled and reminded for you.",
           ),
           feature(
-            "videocam",
-            "Video Consultations & Follow-ups",
-            "Care beyond the clinic",
-            "Connect with your patients through online video consultations without geographical limitations. Conduct follow-up sessions, review patient progress, and maintain continuity of care through convenient virtual consultations.",
+            "folder-shared",
+            "Seamless clinical health record management",
+            "Keep each patient's notes, prescriptions and history together in one secure, organised record.",
           ),
         ],
         { padTop: 0, padBottom: 64, gap: 32 },

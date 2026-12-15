@@ -1,14 +1,14 @@
 "use client";
 
 import clsx from "clsx";
-import { AlertTriangle, Check, Copy, Download, XCircle } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, Mail, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { Field, TextInput } from "@/components/ui/fields";
 import { renderEmail } from "@/lib/email/render-email";
 import { runChecks } from "@/lib/export/checks";
-import { copyText, downloadHtml } from "@/lib/export/download";
+import { copyRendered, copyText, downloadHtml } from "@/lib/export/download";
 import { useEditorStore } from "@/store/editor-store";
 
 export function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -16,6 +16,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
   const select = useEditorStore((s) => s.select);
   const apply = useEditorStore((s) => s.apply);
   const [copied, setCopied] = useState(false);
+  const [copiedRich, setCopiedRich] = useState(false);
   const [tab, setTab] = useState<"preview" | "code">("preview");
 
   const html = useMemo(() => renderEmail(template, { mode: "export" }), [template]);
@@ -38,6 +39,17 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
       footer={
         <>
           <span className="mr-auto text-xs text-meta">{kb} KB · table layout · inline styles</span>
+          <Button
+            variant="secondary"
+            title="Copies the designed email, not the code. Paste it into a Gmail compose window."
+            onClick={async () => {
+              await copyRendered(html);
+              setCopiedRich(true);
+              setTimeout(() => setCopiedRich(false), 2000);
+            }}
+          >
+            {copiedRich ? <Check size={16} /> : <Mail size={16} />} {copiedRich ? "Copied" : "Copy for Gmail"}
+          </Button>
           <Button
             variant="secondary"
             onClick={async () => {
@@ -101,6 +113,9 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             </div>
           )}
           <p className="mt-4 text-xs leading-snug text-meta">
+            Gmail cannot take HTML code in a message. Use <b>Copy for Gmail</b> and paste into the message, or send the downloaded .html from an email platform. Pasting loses the mobile layout and the web font.
+          </p>
+          <p className="mt-2 text-xs leading-snug text-meta">
             Always send a test to Gmail, Outlook and Apple Mail before a real send. Outlook desktop renders with Word, so spacing can differ slightly.
           </p>
         </div>
