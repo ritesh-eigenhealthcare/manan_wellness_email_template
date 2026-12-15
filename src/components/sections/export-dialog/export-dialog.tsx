@@ -93,6 +93,9 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-xs leading-snug text-meta">
+            Images load from <b className="break-all">{template.settings.imageBaseUrl || "no address set"}</b>
+          </p>
           {issues.some((i) => i.id === "local-images") && (
             <div className="mt-3">
               <Field
