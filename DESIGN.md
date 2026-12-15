@@ -242,7 +242,7 @@ This is the approved layout from `doctor_invitation_mail_ref.png`. Reuse the ord
 | 2 | Brand | Page | Green logo mark and "Manan Wellness", centred |
 | 3 | Illustration | Surface White:active | `illustration-manan.png` at its natural 380px width, centred, 40px above and below, 24px top corners |
 | 4 | Hero | White | Eyebrow "Invitation for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
-| 5 | Intro | White | One short paragraph that starts "We at Manan Wellness…", with no salutation and no sender introduction |
+| 5 | Greeting | White | "Dear Dr. [Last name]," in 600 weight, then one short paragraph that starts "We at Manan Wellness…" (no sender introduction) |
 | 6 | Benefits | White | H2, then a 2 x 2 grid (32px gap): icon in a circle, title, short description. No subtitle. |
 | 7 | Process | Surface Normal:hover | H2 and 3 numbered steps: number circle, title, description |
 | 8 | Closing CTA | White | Centred H2 and one line of text. "Join Manan" (primary, arrow) and "Chat on WhatsApp" (secondary, chat icon) side by side |

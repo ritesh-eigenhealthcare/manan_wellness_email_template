@@ -101,9 +101,10 @@ export function createDoctorInvitation(): Template {
         { padTop: 48, padBottom: 48, padX: 48 },
       ),
       section(
-        "Intro",
+        "Greeting",
         [
           [
+            text("<b>Dear Dr. [Last name],</b>", { size: 17, color: role.heading, padBottom: 8 }),
             text(
               "We at Manan Wellness are building a team of caring doctors for patients with depression, anxiety, sleep and stress concerns, and we'd love you to be one of them.",
               { size: 17, lineHeight: 1.6, padBottom: 0 },

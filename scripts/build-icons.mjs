@@ -49,3 +49,46 @@ for (const { name, color } of marks) {
   await writeFile(`public/images/${name}.png`, png);
   console.log(`wrote public/images/${name}.png`);
 }
+
+// Browser tab and home-screen icons: the white mark on a rounded Green Normal square.
+// Next.js picks these up from src/app (favicon.ico, icon.png, apple-icon.png).
+async function appIcon(size, radiusRatio) {
+  const markW = Math.max(2, Math.round(size * 0.78));
+  const scaled = await sharp(logo).resize({ width: markW, kernel: "lanczos3" }).png().toBuffer();
+  const sm = await sharp(scaled).metadata();
+  const white = await sharp({ create: { width: sm.width, height: sm.height, channels: 4, background: "#FFFFFF" } })
+    .composite([{ input: scaled, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const mark = await sharp(white).metadata();
+  const r = Math.round(size * radiusRatio);
+  const bg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}" fill="${GREEN_NORMAL}"/></svg>`,
+  );
+  return sharp(bg, { density: 72 })
+    .resize(size, size)
+    .composite([{ input: white, left: Math.round((size - mark.width) / 2), top: Math.round((size - mark.height) / 2) }])
+    .png()
+    .toBuffer();
+}
+await writeFile("src/app/icon.png", await appIcon(192, 0.22));
+await writeFile("src/app/apple-icon.png", await appIcon(180, 0)); // iOS rounds the corners itself
+// favicon.ico: three PNG images (16, 32, 48) in one ICO container.
+const sizes = [16, 32, 48];
+const pngs = await Promise.all(sizes.map((s) => appIcon(s, 0.22)));
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2);
+head.writeUInt16LE(sizes.length, 4);
+let offset = head.length;
+sizes.forEach((s, i) => {
+  const o = 6 + 16 * i;
+  head[o] = s;
+  head[o + 1] = s;
+  head.writeUInt16LE(1, o + 4);
+  head.writeUInt16LE(32, o + 6);
+  head.writeUInt32LE(pngs[i].length, o + 8);
+  head.writeUInt32LE(offset, o + 12);
+  offset += pngs[i].length;
+});
+await writeFile("src/app/favicon.ico", Buffer.concat([head, ...pngs]));
+console.log("wrote src/app/{icon.png,apple-icon.png,favicon.ico}");

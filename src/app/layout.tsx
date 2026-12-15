@@ -8,9 +8,19 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
+const DESCRIPTION =
+  "Design Manan Wellness emails on a visual canvas, preview them on desktop and mobile, and export email-safe HTML.";
+
 export const metadata: Metadata = {
-  title: "Manan Wellness · Email template studio",
-  description: "Design on-brand emails visually and export email-safe HTML.",
+  applicationName: "Manan Email Studio",
+  title: { default: "Manan Email Studio · Manan Wellness", template: "%s · Manan Email Studio" },
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Manan Email Studio",
+    title: "Manan Email Studio · Manan Wellness",
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
