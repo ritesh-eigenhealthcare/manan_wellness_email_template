@@ -33,8 +33,8 @@ describe("renderEmail (export)", () => {
     expect(html).toContain('class="stack');
   });
   it("points local images at the deployed site by default", () => {
-    expect(html).toContain('src="https://manan-wellness-email-template.vercel.app/images/illustration-manan.png"');
-    expect(html).toContain('src="https://manan-wellness-email-template.vercel.app/images/icons/mic.png"');
+    expect(html).toContain('src="https://mananwellness.com/template/illustration-manan.png"');
+    expect(html).toContain('src="https://mananwellness.com/template/icons/mic.png"');
     expect(html).not.toContain('src="/images');
   });
   it("leaves local images relative when no base URL is set, and honours a custom one", () => {
@@ -44,10 +44,10 @@ describe("renderEmail (export)", () => {
       { ...t, settings: { ...t.settings, imageBaseUrl: "https://cdn.test/" } },
       { mode: "export" },
     );
-    expect(hosted).toContain('src="https://cdn.test/images/manan-mark-green.png"');
+    expect(hosted).toContain('src="https://cdn.test/manan-mark-green.png"');
   });
   it("links the buttons to the onboarding guide and WhatsApp", () => {
-    expect(html).toContain('href="https://mananwellness-alpha.web.app/blog/doctor-onboarding-guide"');
+    expect(html).toContain('href="https://mananwellness.com/blog/doctor-onboarding-guide"');
     expect(html).toContain('href="https://wa.me/918269119798"');
     expect(html).toContain("WhatsApp: +91 82691 19798");
   });

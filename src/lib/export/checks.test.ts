@@ -24,19 +24,32 @@ describe("runChecks", () => {
     expect(check(t).some((i) => i.id === "local-images")).toBe(false);
   });
 
-  it("flags leftover [placeholders]", () => {
-    const messages = check().map((i) => i.message);
-    expect(messages.some((m) => m.includes("[Last name]"))).toBe(true);
+  it("has no leftover [placeholders] in the default template", () => {
+    expect(check().some((i) => i.id.startsWith("ph-"))).toBe(false);
   });
 
-  it("finds the unsubscribe link in the default footer", () => {
-    expect(check().some((i) => i.id === "unsubscribe")).toBe(false);
-  });
-
-  it("errors when there is no unsubscribe link", () => {
+  it("flags a leftover [placeholder]", () => {
     const t = createDoctorInvitation();
-    t.sections = t.sections.filter((s) => s.name !== "Footer");
-    expect(check(t).some((i) => i.id === "unsubscribe")).toBe(true);
+    const para = t.sections.find((s) => s.name === "Greeting")!.cells[0].find((b) => b.type === "text")!;
+    if (para.type === "text") para.html = "Dear Dr. [Last name],";
+    expect(check(t).some((i) => i.message.includes("[Last name]"))).toBe(true);
+  });
+
+  it("has no dead links in the default template", () => {
+    expect(check().some((i) => i.id.startsWith("href-"))).toBe(false);
+  });
+
+  it("only warns, and does not block, when there is no unsubscribe link", () => {
+    const i = check().find((x) => x.id === "unsubscribe");
+    expect(i?.severity).toBe("warning");
+  });
+
+  it("is satisfied once the footer has an unsubscribe link", () => {
+    const t = createDoctorInvitation();
+    const footer = t.sections.find((s) => s.name === "Footer")!;
+    const para = footer.cells[0].find((b) => b.type === "text")!;
+    if (para.type === "text") para.html += ` <a href="https://example.com/unsubscribe">Unsubscribe</a>`;
+    expect(check(t).some((i) => i.id === "unsubscribe")).toBe(false);
   });
 
   it("flags an uploaded image without a public URL", () => {
@@ -51,6 +64,10 @@ describe("runChecks", () => {
   });
 
   it("flags links that still point at #", () => {
-    expect(check().some((i) => i.message.includes("no link") || i.message.includes("no destination"))).toBe(true);
+    const t = createDoctorInvitation();
+    const footer = t.sections.find((s) => s.name === "Footer")!;
+    const para = footer.cells[0].find((b) => b.type === "text")!;
+    if (para.type === "text") para.html += ` <a href="#">Privacy</a>`;
+    expect(check(t).some((i) => i.message.includes("no destination"))).toBe(true);
   });
 });

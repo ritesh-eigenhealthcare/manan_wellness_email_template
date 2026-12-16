@@ -31,8 +31,12 @@ export async function copyText(text: string): Promise<void> {
  * <head>, so the mobile layout rules and web font are lost this way. Use a proper send for those.
  */
 export async function copyRendered(html: string): Promise<void> {
-  const body = new DOMParser().parseFromString(html, "text/html").body.innerHTML;
-  const plain = new DOMParser().parseFromString(html, "text/html").body.innerText ?? "";
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  // The hidden preheader only helps in inbox previews. Pasted into a compose box it is just hidden
+  // text, which spam filters treat as a warning sign, so leave it out.
+  doc.querySelectorAll<HTMLElement>('[style*="display:none"]').forEach((el) => el.remove());
+  const body = doc.body.innerHTML;
+  const plain = doc.body.textContent ?? "";
   if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
     await navigator.clipboard.write([
       new ClipboardItem({

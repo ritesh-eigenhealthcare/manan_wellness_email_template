@@ -83,7 +83,7 @@ public/
     └── icons/           48x48 PNG icons, built by `npm run icons`
 ```
 
-Local images are referenced from the root (`/images/...`). In exported emails they become `<hosted image base URL>/images/...`, so upload the contents of `public/images` to that address.
+Local images are referenced from the root (`/images/...`). In exported emails `/images/x.png` becomes `<hosted image base URL>/x.png` (the base URL is the folder that holds the contents of `public/images`, including `icons/`).
 
 ## Conventions and gotchas
 
@@ -91,7 +91,7 @@ Local images are referenced from the root (`/images/...`). In exported emails th
 - Email-safe output only: tables, inline styles, hex colours. No flex, grid or CSS variables inside `lib/email/`.
 - `assets/` holds the original files. The app uses the copies in `public/images/`.
 - Templates live in the browser (IndexedDB, database `manan-email-db`), so they are per browser. Use Export JSON on the library cards to back one up.
-- New templates default the hosted image base URL to the deployed site (`DEFAULT_IMAGE_BASE_URL` in `lib/template/doctor-invitation.ts`), so images in `public/images` are only visible in emails once that site has been redeployed with them.
+- New templates default the hosted image base URL to `https://mananwellness.com/template` (`DEFAULT_IMAGE_BASE_URL` in `lib/template/doctor-invitation.ts`). The contents of `public/images` must be live there, or the images in sent emails will be broken.
 - Uploaded images are stored as blobs and shown on the canvas only. Each one needs a public https URL before export.
 - `cacheComponents` is deliberately off in `next.config.ts`: with it on, Next keeps hidden routes mounted, which breaks an editor that autosaves.
 

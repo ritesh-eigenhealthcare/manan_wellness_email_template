@@ -119,7 +119,7 @@ export function runChecks(t: Template, html: string): Issue[] {
       message: `${localImages} image${localImages === 1 ? " uses a local file" : "s use local files"} that email clients can't load. Set the hosted image base URL below.`,
     });
   if (!hasUnsubscribe)
-    issues.push({ id: "unsubscribe", severity: "error", message: "No unsubscribe link found. Add one to the footer." });
+    issues.push({ id: "unsubscribe", severity: "warning", message: "No unsubscribe link. Your email platform can add one when you send to a list." });
   if (!t.settings.preheader.trim())
     issues.push({ id: "preheader", severity: "warning", message: "No preheader text set (Template settings)" });
   const bytes = new TextEncoder().encode(html).length;

@@ -11,9 +11,16 @@ let assets: UseStore | undefined;
 const tpl = () => (templates ??= createStore("manan-email-db", "templates"));
 const ast = () => (assets ??= createStore("manan-email-assets", "assets"));
 
+// The earlier default pointed at the studio's own deployment, where the files sit in /images.
+const OLD_DEFAULT_BASE = "https://manan-wellness-email-template.vercel.app";
+
 /** Templates saved before the base URL existed have none, so their images would not load in a sent email. */
 function withImageBase(t: Template | undefined): Template | undefined {
-  if (t && !t.settings.imageBaseUrl?.trim()) t.settings.imageBaseUrl = DEFAULT_IMAGE_BASE_URL;
+  if (!t) return t;
+  const base = t.settings.imageBaseUrl?.trim().replace(/\/+$/, "") ?? "";
+  if (!base) t.settings.imageBaseUrl = DEFAULT_IMAGE_BASE_URL;
+  // Keep older templates working: the base URL now names the image folder itself.
+  else if (base === OLD_DEFAULT_BASE) t.settings.imageBaseUrl = `${OLD_DEFAULT_BASE}/images`;
   return t;
 }
 

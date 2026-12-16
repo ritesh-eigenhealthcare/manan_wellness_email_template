@@ -100,7 +100,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             <div className="mt-3">
               <Field
                 label="Hosted image base URL"
-                hint="Upload the files from public/images to this address (keep the folder names), for example https://cdn.example.com/manan"
+                hint="Upload the files from public/images to this address (keep the icons folder), for example https://cdn.example.com/manan"
               >
                 <TextInput
                   value={template.settings.imageBaseUrl}

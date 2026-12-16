@@ -24,10 +24,10 @@ The foundation is **Material 3**, using Google's colour family (Green, Blue, Pur
 
 Adapted from the Material 3 principles for a healthcare email.
 
-1. **Personal.** Address the recipient by name (`Dear Dr. [Last name],`) and sign off with a real sender, role and contact. Write like a person, not a broadcast.
+1. **Personal.** Greet the recipient directly (`Dear Doctor,`; use `Dear Dr. <last name>,` only when your platform can fill the name in) and sign off with a real contact. Write like a person, not a broadcast.
 2. **Spirited.** Keep the hand-made illustration and the green primary action. The warmth comes from these two things, so don't add more decoration.
 3. **Unexpected, but calm.** The illustration style is playful (marker and cut paper). The layout around it stays plain, with lots of whitespace and one action per section.
-4. **Trustworthy.** This is a medical and mental-health product. Use clear hierarchy, readable contrast, honest copy and no pressure. Always include the confidentiality line and an unsubscribe link.
+4. **Trustworthy.** This is a medical and mental-health product. Use clear hierarchy, readable contrast, honest copy and no pressure. Always include the confidentiality line. Add an unsubscribe link before a bulk send (the email platform normally inserts it).
 
 ---
 
@@ -242,14 +242,14 @@ This is the approved layout from `doctor_invitation_mail_ref.png`. Reuse the ord
 | 2 | Brand | Page | Green logo mark and "Manan Wellness", centred |
 | 3 | Illustration | Surface White:active | `illustration-manan.png` at its natural 380px width, centred, 40px above and below, 24px top corners |
 | 4 | Hero | White | Eyebrow "Invitation for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
-| 5 | Greeting | White | "Dear Dr. [Last name]," in 600 weight, then one short paragraph that starts "We at Manan Wellness…" (no sender introduction) |
+| 5 | Greeting | White | "Dear Doctor," in 600 weight, then one short paragraph that starts "We at Manan Wellness…" (no sender introduction) |
 | 6 | Benefits | White | H2, then a 2 x 2 grid (32px gap): icon in a circle, title, short description. No subtitle. |
 | 7 | Process | Surface Normal:hover | H2 and 3 numbered steps: number circle, title, description |
 | 8 | Closing CTA | White | Centred H2 and one line of text. "Join Manan" (primary, arrow) and "Chat on WhatsApp" (secondary, chat icon) side by side |
-| 9 | Signature | White | "Warm regards," then sender name in 600 weight, role, WhatsApp number. Then the company line and the confidentiality line in 600 weight. |
-| 10 | Footer | Surface Normal:hover | Grey logo mark and domain, partnerships email and postal address, Privacy Policy and Terms of Service links, reason-for-receiving line, Unsubscribe. 24px bottom corners |
+| 9 | Signature | White | "Warm regards," then "The Manan Wellness team" in 600 weight and the WhatsApp number. Then the company line and the confidentiality line in 600 weight. |
+| 10 | Footer | Surface Normal:hover | Grey logo mark and domain, partnerships email and postal address, reason-for-receiving line. No Privacy, Terms or Unsubscribe links in the default (they were dead `#` links). 24px bottom corners |
 
-The onboarding guide link is `https://mananwellness-alpha.web.app/blog/doctor-onboarding-guide`. WhatsApp links use `https://wa.me/<country code + number>`.
+The onboarding guide link is `https://mananwellness.com/blog/doctor-onboarding-guide`. WhatsApp links use `https://wa.me/<country code + number>`.
 
 ### 4.3 Columns
 
@@ -312,7 +312,7 @@ All buttons are **pill shaped**, 48px tall, with 24–32px horizontal padding an
 
 ### 5.7 Footer
 
-Must contain, in this order: logo and domain, a partnerships email, a postal address, Privacy Policy and Terms of Service links, a reason-for-receiving sentence, and **Unsubscribe**. These are mandatory for every marketing or invitation email.
+Must contain, in this order: logo and domain, a partnerships email, a postal address and a reason-for-receiving sentence. Privacy Policy, Terms of Service and **Unsubscribe** links belong here once they point to real pages. Do not ship them as `#` placeholders. For a bulk send, the email platform normally inserts the unsubscribe link, and it is required by most platforms and by anti-spam rules.
 
 ---
 
@@ -366,8 +366,8 @@ Spec **v1.1.0**, "marker + cut-paper" style. All illustrations are made to this 
 - Always include:
   - A personal greeting and a named human sender.
   - The line **"Patient information on Manan is kept confidential."** in 600 weight in the signature block.
-  - A reason-for-receiving line and an Unsubscribe link in the footer.
-- Don't make claims you can't back up (such as results or numbers). The reference uses `[One fact you can stand behind.]` as a prompt for this.
+  - A reason-for-receiving line in the footer, and a real Unsubscribe link before any bulk send.
+- Don't make claims you can't back up (such as results or numbers). Add one fact only when you can stand behind it.
 
 ---
 

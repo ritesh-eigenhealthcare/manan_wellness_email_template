@@ -13,7 +13,7 @@ npm run build
 ## Sending an email
 
 1. Open a template, edit text, images and sections on the canvas.
-2. Host the files in `public/images` (logo, illustration, icons) at a public https address, and set that as the **hosted image base URL** in Template settings (or in the export dialog).
+2. Host the files in `public/images` (logo, illustration, icons) at a public https address (the folder itself, so `https://example.com/template/manan-logo.png`), and set that as the **hosted image base URL** in Template settings (or in the export dialog).
 3. Click **Export HTML**, fix anything in "Before you send", then copy or download the HTML and paste it into your email platform.
 4. Send a test to Gmail, Outlook and Apple Mail before a real send.
 

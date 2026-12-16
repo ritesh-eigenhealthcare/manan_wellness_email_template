@@ -5,7 +5,6 @@ import {
   heading,
   iconBadge,
   image,
-  linkRow,
   section,
   spacer,
   step,
@@ -15,10 +14,13 @@ import {
 import { newId } from "./ids";
 import type { Block, Template } from "./types";
 
-/** Where the app is deployed. Files in public/images are served from here, so exported emails load them from it. */
-export const DEFAULT_IMAGE_BASE_URL = "https://manan-wellness-email-template.vercel.app";
+/**
+ * Address of the folder that holds the files from public/images (logo, illustration, icons).
+ * Exported emails load their images from here, so this folder must be live on the website.
+ */
+export const DEFAULT_IMAGE_BASE_URL = "https://mananwellness.com/template";
 
-const GUIDE_URL = "https://mananwellness-alpha.web.app/blog/doctor-onboarding-guide";
+const GUIDE_URL = "https://mananwellness.com/blog/doctor-onboarding-guide";
 // 10-digit Indian mobile number given for WhatsApp, with the +91 country code for the wa.me link.
 const WHATSAPP_URL = "https://wa.me/918269119798";
 const WHATSAPP_DISPLAY = "WhatsApp: +91 82691 19798";
@@ -104,7 +106,7 @@ export function createDoctorInvitation(): Template {
         "Greeting",
         [
           [
-            text("<b>Dear Dr. [Last name],</b>", { size: 17, color: role.heading, padBottom: 8 }),
+            text("<b>Dear Doctor,</b>", { size: 17, color: role.heading, padBottom: 8 }),
             text(
               "We at Manan Wellness are building a team of caring doctors for patients with depression, anxiety, sleep and stress concerns, and we'd love you to be one of them.",
               { size: 17, lineHeight: 1.6, padBottom: 0 },
@@ -160,7 +162,7 @@ export function createDoctorInvitation(): Template {
           [
             step("1", BUTTON_GREEN),
             heading("Read the guide", 3, { color: stepTitleColor, padBottom: 8 }),
-            text("What Manan asks of doctors, and [terms or fee model].", body()),
+            text("What Manan asks of doctors, and how the platform works.", body()),
           ],
           [
             step("2", BUTTON_GREEN),
@@ -210,10 +212,9 @@ export function createDoctorInvitation(): Template {
         [
           [
             text("Warm regards,", { color: role.heading, padBottom: 4 }),
-            text("<b>[Sender name]</b>", { color: role.heading, padBottom: 4 }),
-            text("[Role], Manan Wellness", { padBottom: 4 }),
+            text("<b>The Manan Wellness team</b>", { color: role.heading, padBottom: 4 }),
             text(WHATSAPP_DISPLAY, { padBottom: 32 }),
-            text("Manan Wellness is part of eigenhealthcare. [One fact you can stand behind.]", {
+            text("Manan Wellness is part of eigenhealthcare.", {
               size: 14,
               lineHeight: 1.5,
               padBottom: 8,
@@ -241,21 +242,8 @@ export function createDoctorInvitation(): Template {
         "Footer",
         [
           [
-            text("[Doctor partnerships email] · [Postal address of the clinic or company]", {
-              size: 12,
-              color: role.meta,
-              lineHeight: 1.5,
-              padBottom: 12,
-            }),
-            linkRow(
-              [
-                { label: "Privacy Policy", href: "#" },
-                { label: "Terms of Service", href: "#" },
-              ],
-              { size: 12, padBottom: 12 },
-            ),
             text(
-              `You're receiving this because we'd like to invite you to join Manan Wellness as a consulting doctor. <a href="#">Unsubscribe</a>`,
+              `You're receiving this because we'd like to invite you to join Manan Wellness as a consulting doctor.`,
               { size: 12, color: role.meta, lineHeight: 1.5, padBottom: 0 },
             ),
           ],
