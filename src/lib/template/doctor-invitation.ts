@@ -19,6 +19,9 @@ import type { Section, Template } from "./types";
  */
 export const DEFAULT_IMAGE_BASE_URL = "https://mananwellness.com/template";
 
+/** The hero and feature art, as SVG files on the website. Gmail and Outlook do not display SVG. */
+const art = (name: string) => `${DEFAULT_IMAGE_BASE_URL}/${name}.svg`;
+
 const GUIDE_URL = "https://mananwellness.com/blog/doctor-onboarding-guide";
 // 10-digit Indian mobile number given for WhatsApp, with the +91 country code for the wa.me link.
 const WHATSAPP_URL = "https://wa.me/918269119798";
@@ -43,7 +46,7 @@ function featureRow(
   return section(
     `Feature ${n}`,
     [
-      [image(`/images/${picture}.png`, alt, { width: 240, style: { align: "center" } })],
+      [image(art(picture), alt, { width: 240, style: { align: "center" } })],
       [heading(title, 3, { padBottom: 8 }), text(description, body())],
     ],
     // The picture stays first in the list so it leads on mobile; even rows flip it to the right.
@@ -83,7 +86,7 @@ export function createDoctorInvitation(): Template {
         "Illustration",
         [
           [
-            image("/images/illustration-onboarding.png", "A blue document with notes and a green profile card, with a purple check mark", {
+            image(art("illustration1"), "A blue document with notes and a green profile card, with a purple check mark", {
               width: 380,
               style: { align: "center" },
             }),
@@ -143,28 +146,28 @@ export function createDoctorInvitation(): Template {
       }),
       featureRow(
         1,
-        "feature-video",
+        "img_consultation",
         "A doctor and a patient on a video call",
         "In-app video consultations",
         "Consult patients over secure video, right inside the Manan app. No links or extra tools needed.",
       ),
       featureRow(
         2,
-        "feature-scribe",
+        "img_prescription",
         "Clinical notes with a microphone and a prescription",
         "AI scribe and prescription",
         "AI Scribe turns your consultation into clinical notes. You can also create and send digital prescriptions in a few taps.",
       ),
       featureRow(
         3,
-        "feature-scheduling",
+        "img_scheduling",
         "A calendar with a clock",
         "Follow-up scheduling",
         "Set your availability once. Patients book open slots, and follow-ups are scheduled and reminded for you.",
       ),
       featureRow(
         4,
-        "feature-records",
+        "img_health_records",
         "A patient record folder with a health chart",
         "Clinical health records",
         "Keep each patient's notes, prescriptions and history together in one secure, organised record.",

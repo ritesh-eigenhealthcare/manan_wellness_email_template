@@ -241,7 +241,7 @@ This is the approved layout from `doctor_invitation_mail_ref.png`. Reuse the ord
 |---|---|---|---|
 | 1 | Preheader | Page | One line of preview text, centred, 12px, no link |
 | 2 | Brand | Page | Green logo mark and "Manan Wellness", centred |
-| 3 | Illustration | Surface White:active | `illustration-onboarding.png` at its natural 380px width, centred, 40px above and below, 24px top corners |
+| 3 | Illustration | Surface White:active | `illustration1.svg` (hosted on mananwellness.com) at its natural 380px width, centred, 40px above and below, 24px top corners |
 | 4 | Hero | White | Eyebrow "A note for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
 | 5 | Greeting | White | "Dear Doctor," in 600 weight, then one short paragraph that starts "I'm writing from Manan Wellness…" (no sender name or role) |
 | 6 | Features | White | H2, then four rows of picture (240px) beside title and short description, alternating sides. No subtitle. |
@@ -292,7 +292,7 @@ All buttons are **pill shaped**, 48px tall (40px for the paired closing buttons)
 
 ### 5.3 Feature item
 
-- A 240 x 190 illustration on its own rounded grey tile, as a 2x PNG.
+- A 240 x 190 illustration on its own rounded grey tile. The default template links the SVG files hosted on mananwellness.com, which Gmail and Outlook do not display; the PNG copies in `public/images/` do display.
 - Beside it, vertically centred: H3 title (18px, 600), then a 15px description of one or two short sentences. No subtitle line.
 
 ### 5.4 Step item (process)

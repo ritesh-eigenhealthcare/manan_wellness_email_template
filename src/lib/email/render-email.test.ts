@@ -33,9 +33,14 @@ describe("renderEmail (export)", () => {
     expect(html).toContain('class="stack');
   });
   it("points local images at the deployed site by default", () => {
-    expect(html).toContain('src="https://mananwellness.com/template/illustration-onboarding.png"');
-    expect(html).toContain('src="https://mananwellness.com/template/feature-scribe.png"');
+    expect(html).toContain('src="https://mananwellness.com/template/icons/chat.png"');
     expect(html).not.toContain('src="/images');
+  });
+  it("uses the SVG art hosted on the website", () => {
+    const names = ["illustration1", "img_consultation", "img_prescription", "img_scheduling", "img_health_records"];
+    for (const name of names) {
+      expect(html).toContain(`src="https://mananwellness.com/template/${name}.svg"`);
+    }
   });
   it("leaves local images relative when no base URL is set, and honours a custom one", () => {
     const bare = renderEmail({ ...t, settings: { ...t.settings, imageBaseUrl: "" } }, { mode: "export" });
