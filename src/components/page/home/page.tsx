@@ -18,7 +18,7 @@ import type { Template } from "@/lib/template/types";
 
 // Bump this when the default doctor invitation is redrawn. On the next visit the old default
 // saved in this browser is deleted and the new one is saved in its place.
-const SEEDED_KEY = "manan-email-seeded-v8";
+const SEEDED_KEY = "manan-email-seeded-v9";
 const DEFAULT_NAME = "Doctor invitation";
 
 // One shared promise so React's double-invoked dev effect cannot seed twice.

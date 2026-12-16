@@ -44,6 +44,8 @@ export interface ButtonBlock extends BlockBase {
   icon?: string;
   /** Fill the column width instead of hugging the label. */
   fullWidth: boolean;
+  /** Shorter button (40px instead of 48px). */
+  compact?: boolean;
   /** Button colour (fill for primary, outline and label for secondary). Defaults to the brand button colour. */
   accent?: string;
 }
@@ -138,6 +140,10 @@ export interface SectionStyle {
   radiusBottom?: number;
   /** Space between columns in px. Default 16. */
   gap?: number;
+  /** Show the columns right to left on desktop. They still stack in list order on mobile. */
+  reverse?: boolean;
+  /** Centre buttons once the columns stack on mobile. */
+  mobileCenter?: boolean;
 }
 
 export interface Section {

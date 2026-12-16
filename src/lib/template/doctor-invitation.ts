@@ -3,7 +3,6 @@ import {
   brand,
   button,
   heading,
-  iconBadge,
   image,
   section,
   spacer,
@@ -12,7 +11,7 @@ import {
   topbar,
 } from "./factories";
 import { newId } from "./ids";
-import type { Block, Template } from "./types";
+import type { Section, Template } from "./types";
 
 /**
  * Address of the folder that holds the files from public/images (logo, illustration, icons).
@@ -28,15 +27,29 @@ const WHATSAPP_DISPLAY = "WhatsApp: +91 82691 19798";
 const body = (size = 15) => ({ size, lineHeight: 1.55, padBottom: 0 }) as const;
 // The reference uses the brighter Green Normal on buttons and number circles.
 const BUTTON_GREEN = palette.green.normal;
-const stepTitleColor = palette.green.darkHover;
+// Text in the "How it works" band is dark green, titles and descriptions alike.
+const stepColor = role.headingOnGreen;
+const stepBody = () => ({ ...body(), color: stepColor });
 
-/** One cell of the "Why join Manan" grid: icon, title, short description. */
-function feature(icon: string, title: string, description: string): Block[] {
-  return [
-    iconBadge(`/images/icons/${icon}.png`),
-    heading(title, 3, { padBottom: 8 }),
-    text(description, body()),
-  ];
+/** One "What doctors use" row: illustration beside a title and short description, sides alternating. */
+function featureRow(
+  n: number,
+  picture: string,
+  alt: string,
+  title: string,
+  description: string,
+  padBottom = 32,
+): Section {
+  return section(
+    `Feature ${n}`,
+    [
+      [image(`/images/${picture}.png`, alt, { width: 240, style: { align: "center" } })],
+      [heading(title, 3, { padBottom: 8 }), text(description, body())],
+    ],
+    // The picture stays first in the list so it leads on mobile; even rows flip it to the right.
+    { padTop: 0, padBottom, gap: 32, valign: "middle", reverse: n % 2 === 0 },
+    [49.3, 50.7],
+  );
 }
 
 /** Rebuilds reference/doctor_invitation_mail_ref.png using DESIGN.md tokens. */
@@ -50,15 +63,15 @@ export function createDoctorInvitation(): Template {
     settings: {
       pageBg: role.pageBg,
       font: "jakarta",
-      preheader: "How Manan works for doctors, and the onboarding guide to get you started.",
-      title: "Join Manan Wellness and care for patients online",
+      preheader: "How consulting through Manan works, and the onboarding guide for doctors.",
+      title: "Consulting with patients online, through Manan Wellness",
       lang: "en",
       imageBaseUrl: DEFAULT_IMAGE_BASE_URL,
     },
     sections: [
       section(
         "Top bar",
-        [[topbar("Here's how Manan works for doctors, and the guide to get you started.", "")]],
+        [[topbar("A short note about working with Manan Wellness as a consulting doctor.", "")]],
         { bg: role.pageBg, padTop: 24, padBottom: 0, padX: 24 },
       ),
       section(
@@ -70,7 +83,7 @@ export function createDoctorInvitation(): Template {
         "Illustration",
         [
           [
-            image("/images/illustration-manan.png", "A blue document with notes and a green profile card, with a purple check mark", {
+            image("/images/illustration-onboarding.png", "A blue document with notes and a green profile card, with a purple check mark", {
               width: 380,
               style: { align: "center" },
             }),
@@ -82,22 +95,31 @@ export function createDoctorInvitation(): Template {
         "Hero",
         [
           [
-            text("Invitation for doctors", {
+            text("A note for doctors", {
               size: 12,
               weight: 600,
               color: role.link,
               align: "center",
-              uppercase: true,
               letterSpacing: 0.08,
               lineHeight: 1.4,
               padBottom: 12,
             }),
-            heading("Join Manan Wellness and care for patients online", 1, { align: "center", size: 34, padBottom: 16 }),
+            heading("Consulting with patients online, through Manan Wellness", 1, {
+              align: "center",
+              size: 34,
+              letterSpacing: 0,
+              padBottom: 16,
+            }),
             text(
-              "Manan is a connected mental health and medical care platform. We help patients find the right doctor and book a session, online or in person.",
+              "Manan Wellness is a mental health and medical care platform. Patients use it to find a doctor and book a consultation, online or in person. Here is how it works for doctors.",
               { align: "center", lineHeight: 1.6, padBottom: 28 },
             ),
-            button("Read the onboarding guide", { href: GUIDE_URL, arrow: false, accent: BUTTON_GREEN, style: { align: "center" } }),
+            button("Read the onboarding guide", {
+              href: GUIDE_URL,
+              arrow: false,
+              accent: BUTTON_GREEN,
+              style: { align: "center", weight: 600 },
+            }),
           ],
         ],
         { padTop: 48, padBottom: 48, padX: 48 },
@@ -108,48 +130,45 @@ export function createDoctorInvitation(): Template {
           [
             text("<b>Dear Doctor,</b>", { size: 17, color: role.heading, padBottom: 8 }),
             text(
-              "We at Manan Wellness are building a team of caring doctors for patients with depression, anxiety, sleep and stress concerns, and we'd love you to be one of them.",
+              "I'm writing from Manan Wellness. We work with doctors who see patients with depression, anxiety, sleep and stress concerns, and I thought you might like to know what that looks like.",
               { size: 17, lineHeight: 1.6, padBottom: 0 },
             ),
           ],
         ],
-        { padTop: 64, padBottom: 32 },
+        { padTop: 24, padBottom: 32 },
       ),
-      section("Why join heading", [[heading("Why join Manan", 2, { padBottom: 0 })]], {
+      section("Features heading", [[heading("What doctors use in the Manan app", 2, { padBottom: 0 })]], {
         padTop: 32,
         padBottom: 24,
       }),
-      section(
-        "Why join, row 1",
-        [
-          feature(
-            "videocam",
-            "In-app video consultations",
-            "Consult patients over secure video, right inside the Manan app. No links or extra tools needed.",
-          ),
-          feature(
-            "mic",
-            "AI scribe and prescription",
-            "AI Scribe turns your consultation into clinical notes. Create and send digital prescriptions in a few taps.",
-          ),
-        ],
-        { padTop: 0, padBottom: 40, gap: 32 },
+      featureRow(
+        1,
+        "feature-video",
+        "A doctor and a patient on a video call",
+        "In-app video consultations",
+        "Consult patients over secure video, right inside the Manan app. No links or extra tools needed.",
       ),
-      section(
-        "Why join, row 2",
-        [
-          feature(
-            "calendar-month",
-            "Automated follow-up scheduling",
-            "Set your availability once. Patients book open slots, and follow-ups are scheduled and reminded for you.",
-          ),
-          feature(
-            "folder-shared",
-            "Seamless clinical health record management",
-            "Keep each patient's notes, prescriptions and history together in one secure, organised record.",
-          ),
-        ],
-        { padTop: 0, padBottom: 64, gap: 32 },
+      featureRow(
+        2,
+        "feature-scribe",
+        "Clinical notes with a microphone and a prescription",
+        "AI scribe and prescription",
+        "AI Scribe turns your consultation into clinical notes. You can also create and send digital prescriptions in a few taps.",
+      ),
+      featureRow(
+        3,
+        "feature-scheduling",
+        "A calendar with a clock",
+        "Follow-up scheduling",
+        "Set your availability once. Patients book open slots, and follow-ups are scheduled and reminded for you.",
+      ),
+      featureRow(
+        4,
+        "feature-records",
+        "A patient record folder with a health chart",
+        "Clinical health records",
+        "Keep each patient's notes, prescriptions and history together in one secure, organised record.",
+        64,
       ),
       section(
         "How it works heading",
@@ -161,18 +180,18 @@ export function createDoctorInvitation(): Template {
         [
           [
             step("1", BUTTON_GREEN),
-            heading("Read the guide", 3, { color: stepTitleColor, padBottom: 8 }),
-            text("What Manan asks of doctors, and how the platform works.", body()),
+            heading("Read the guide", 3, { color: stepColor, padBottom: 8 }),
+            text("What Manan asks of doctors, and how the platform works.", stepBody()),
           ],
           [
             step("2", BUTTON_GREEN),
-            heading("Share your details", 3, { color: stepTitleColor, padBottom: 8 }),
-            text("Registration, qualifications and your hours.", body()),
+            heading("Share your details", 3, { color: stepColor, padBottom: 8 }),
+            text("Registration, qualifications and your hours.", stepBody()),
           ],
           [
             step("3", BUTTON_GREEN),
-            heading("Start consulting", 3, { color: stepTitleColor, padBottom: 8 }),
-            text("Once verified, patients can book you.", body()),
+            heading("Start consulting", 3, { color: stepColor, padBottom: 8 }),
+            text("Once verified, patients can book you.", stepBody()),
           ],
         ],
         { bg: role.bandNeutral, padTop: 0, padBottom: 48 },
@@ -181,9 +200,9 @@ export function createDoctorInvitation(): Template {
         "Ready",
         [
           [
-            heading("Ready when you are", 2, { align: "center", size: 32, padBottom: 16 }),
+            heading("If this sounds useful", 2, { align: "center", size: 32, padBottom: 16 }),
             text(
-              "Everything you need is in the onboarding guide. Have a question first? Message us on WhatsApp.",
+              "The onboarding guide covers everything in detail. If you have a question first, you can message me on WhatsApp.",
               { align: "center", padBottom: 0 },
             ),
           ],
@@ -193,19 +212,28 @@ export function createDoctorInvitation(): Template {
       section(
         "Calls to action",
         [
-          [button("Join Manan", { href: GUIDE_URL, fullWidth: true, accent: BUTTON_GREEN })],
           [
-            button("Chat on WhatsApp", {
+            button("Open the guide", {
+              href: GUIDE_URL,
+              compact: true,
+              accent: BUTTON_GREEN,
+              style: { align: "right", size: 14, weight: 600 },
+            }),
+          ],
+          [
+            button("Message on WhatsApp", {
               href: WHATSAPP_URL,
               variant: "secondary",
               arrow: false,
-              fullWidth: true,
+              compact: true,
               icon: "/images/icons/chat.png",
               accent: BUTTON_GREEN,
+              style: { align: "left", size: 14, weight: 600 },
             }),
           ],
         ],
-        { padTop: 0, padBottom: 64 },
+        { padTop: 0, padBottom: 32, mobileCenter: true },
+        [44.8, 55.2],
       ),
       section(
         "Signature",
@@ -243,7 +271,7 @@ export function createDoctorInvitation(): Template {
         [
           [
             text(
-              `You're receiving this because we'd like to invite you to join Manan Wellness as a consulting doctor.`,
+              `You're receiving this one-time note because we thought you might be interested in consulting with Manan Wellness.`,
               { size: 12, color: role.meta, lineHeight: 1.5, padBottom: 0 },
             ),
           ],

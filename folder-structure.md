@@ -9,11 +9,11 @@ Read `AGENTS.md` first.
 ```
 .
 ├── .agents/skills/      agent skills (folder-structure)
-├── assets/              original logo and illustration (source copies)
+├── assets/              original logo and illustrations (source files, illustrations/ holds SVG)
 ├── design-ref/          Figma foundation kit exports that DESIGN.md is built from
 ├── public/              static files, served from /
 ├── reference/           doctor_invitation_mail_ref.png (the default template)
-├── scripts/             one-off build scripts (icon export)
+├── scripts/             one-off build scripts (icon and illustration export)
 ├── src/                 all application code (import alias: @/ = src/)
 ├── AGENTS.md            rules for coding agents
 ├── DESIGN.md            design system for the emails and the editor
@@ -79,7 +79,7 @@ The canvas morphs the iframe body with idiomorph on every change, skipping the e
 
 ```
 public/
-└── images/              manan-logo.png, illustration-manan.png, green and grey logo marks
+└── images/              logo, green and grey logo marks, illustration and feature PNGs
     └── icons/           48x48 PNG icons, built by `npm run icons`
 ```
 
@@ -89,7 +89,7 @@ Local images are referenced from the root (`/images/...`). In exported emails `/
 
 - Folder names are lowercase with hyphens, at most three levels below `src/`.
 - Email-safe output only: tables, inline styles, hex colours. No flex, grid or CSS variables inside `lib/email/`.
-- `assets/` holds the original files. The app uses the copies in `public/images/`.
+- `assets/` holds the original files. The app uses the PNGs in `public/images/`.
 - Templates live in the browser (IndexedDB, database `manan-email-db`), so they are per browser. Use Export JSON on the library cards to back one up.
 - New templates default the hosted image base URL to `https://mananwellness.com/template` (`DEFAULT_IMAGE_BASE_URL` in `lib/template/doctor-invitation.ts`). The contents of `public/images` must be live there, or the images in sent emails will be broken.
 - Uploaded images are stored as blobs and shown on the canvas only. Each one needs a public https URL before export.
