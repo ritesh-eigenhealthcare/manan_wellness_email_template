@@ -17,7 +17,7 @@ describe("renderEmail (export)", () => {
     expect(html).not.toMatch(/display:\s*(flex|grid)|var\(--/);
   });
   it("contains the headline and the confidentiality line", () => {
-    expect(html).toContain("Join Manan Wellness and care for patients online");
+    expect(html).toContain("Consulting with patients online, through Manan Wellness");
     expect(html).toContain("Patient information on Manan is kept confidential.");
   });
   it("emits bulletproof buttons with an Outlook VML fallback", () => {
@@ -33,9 +33,14 @@ describe("renderEmail (export)", () => {
     expect(html).toContain('class="stack');
   });
   it("points local images at the deployed site by default", () => {
-    expect(html).toContain('src="https://mananwellness.com/template/illustration-manan.png"');
-    expect(html).toContain('src="https://mananwellness.com/template/icons/mic.png"');
+    expect(html).toContain('src="https://mananwellness.com/template/icons/chat.png"');
     expect(html).not.toContain('src="/images');
+  });
+  it("uses the SVG art hosted on the website", () => {
+    const names = ["illustration1", "img_consultation", "img_prescription", "img_scheduling", "img_health_records"];
+    for (const name of names) {
+      expect(html).toContain(`src="https://mananwellness.com/template/${name}.svg"`);
+    }
   });
   it("leaves local images relative when no base URL is set, and honours a custom one", () => {
     const bare = renderEmail({ ...t, settings: { ...t.settings, imageBaseUrl: "" } }, { mode: "export" });
@@ -51,12 +56,16 @@ describe("renderEmail (export)", () => {
     expect(html).toContain('href="https://wa.me/918269119798"');
     expect(html).toContain("WhatsApp: +91 82691 19798");
   });
-  it("renders the eyebrow, rounded sections, brand mark and icon badges", () => {
-    expect(html).toContain("text-transform:uppercase");
+  it("renders rounded sections and the brand mark", () => {
     expect(html).toContain("border-radius:24px 24px 0px 0px");
     expect(html).toContain("border-radius:0px 0px 24px 24px");
     expect(html).toContain("Manan Wellness</span>");
-    expect(html).toContain('width="48" height="48" bgcolor="#F0F3F6"');
+  });
+  it("alternates the feature rows on desktop but keeps the picture first for mobile", () => {
+    const rows = t.sections.filter((s) => s.name.startsWith("Feature "));
+    expect(rows.map((s) => Boolean(s.style.reverse))).toEqual([false, true, false, true]);
+    expect(rows.every((s) => s.cells[0][0].type === "image")).toBe(true);
+    expect(html.match(/<table [^>]*dir="rtl"/g)).toHaveLength(2);
   });
   it("centres the top bar text when there is no link", () => {
     expect(html).not.toContain("View in browser");

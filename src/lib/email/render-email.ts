@@ -140,7 +140,8 @@ function renderButton(b: ButtonBlock, c: Ctx): string {
   const align = b.style.align ?? "left";
   const href = isSafeHref(b.href) ? b.href : "#";
   const border = primary ? undefined : `1.5px solid ${accent}`;
-  const padV = primary ? 14 : 12.5;
+  const padV = (primary ? 14 : 12.5) - (b.compact ? 4 : 0);
+  const padH = b.compact ? 24 : 28;
   const full = b.fullWidth;
   const arrow = b.arrow ? `<span style="padding-left:8px;">&rarr;</span>` : "";
   const icon =
@@ -152,7 +153,7 @@ function renderButton(b: ButtonBlock, c: Ctx): string {
   const label = `<span${editable(c, "plain", "label")}>${escapeHtml(b.label)}</span>`;
   const anchor = `<a href="${escapeAttr(href)}" target="_blank" style="${css({
     display: "block",
-    padding: `${padV}px 28px`,
+    padding: `${padV}px ${padH}px`,
     "font-family": c.font,
     "font-size": px(size),
     "font-weight": weight,
@@ -165,7 +166,7 @@ function renderButton(b: ButtonBlock, c: Ctx): string {
 
   const vml = isCanvas(c)
     ? ""
-    : `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${escapeAttr(href)}" style="height:48px;v-text-anchor:middle;width:${full ? 240 : vmlWidth(b.label, b.arrow, size)}px;" arcsize="50%" strokecolor="${accent}" strokeweight="${primary ? "0" : "1.5pt"}" fillcolor="${bg}"><w:anchorlock/><center style="color:${fg};font-family:Arial,Helvetica,sans-serif;font-size:${size}px;font-weight:bold;">${escapeHtml(b.label)}${b.arrow ? " &rarr;" : ""}</center></v:roundrect><![endif]--><!--[if !mso]><!-- -->`;
+    : `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${escapeAttr(href)}" style="height:${b.compact ? 40 : 48}px;v-text-anchor:middle;width:${full ? 240 : vmlWidth(b.label, b.arrow, size)}px;" arcsize="50%" strokecolor="${accent}" strokeweight="${primary ? "0" : "1.5pt"}" fillcolor="${bg}"><w:anchorlock/><center style="color:${fg};font-family:Arial,Helvetica,sans-serif;font-size:${size}px;font-weight:bold;">${escapeHtml(b.label)}${b.arrow ? " &rarr;" : ""}</center></v:roundrect><![endif]--><!--[if !mso]><!-- -->`;
   const vmlEnd = isCanvas(c) ? "" : `<!--<![endif]-->`;
 
   const tableAlign = full ? "" : align === "left" ? "" : ` align="${align}"`;
@@ -356,8 +357,10 @@ function renderSection(s: Section, base: Ctx): string {
   const gap = s.style.gap ?? GUTTER;
   const cells = s.cells
     .map((blocks, i) => {
-      const padL = n > 1 && i > 0 ? gap / 2 : 0;
-      const padR = n > 1 && i < n - 1 ? gap / 2 : 0;
+      const before = n > 1 && i > 0 ? gap / 2 : 0;
+      const after = n > 1 && i < n - 1 ? gap / 2 : 0;
+      // In a reversed section the earlier column sits on the right, so the gap swaps sides.
+      const [padL, padR] = s.style.reverse ? [after, before] : [before, after];
       const avail = Math.floor((inner * widths[i]) / 100 - padL - padR);
       const ctx: Ctx = { ...base, avail };
       const rows = blocks.length
@@ -365,8 +368,10 @@ function renderSection(s: Section, base: Ctx): string {
         : isCanvas(base)
           ? `<tr><td data-empty-cell="${s.id}" style="padding:16px;border:1px dashed #C0E4CA;color:#7C7D7F;font:12px/1.4 sans-serif;text-align:center;">Empty column. Use “Add” to place content here.</td></tr>`
           : `<tr><td style="font-size:0;line-height:0;">&nbsp;</td></tr>`;
-      const cls = n > 1 ? ` class="stack${i === n - 1 ? " stack-last" : ""}"` : "";
-      return `<td${cls} width="${Math.round(widths[i] * 100) / 100}%" valign="${s.style.valign}" style="${css({
+      const center = s.style.mobileCenter ? " stack-center" : "";
+      const cls = n > 1 ? ` class="stack${i === n - 1 ? " stack-last" : ""}${center}"` : "";
+      const dir = s.style.reverse ? ` dir="ltr"` : "";
+      return `<td${cls}${dir} width="${Math.round(widths[i] * 100) / 100}%" valign="${s.style.valign}" style="${css({
         "padding-left": padL ? px(padL) : undefined,
         "padding-right": padR ? px(padR) : undefined,
         "vertical-align": s.style.valign,
@@ -383,7 +388,7 @@ function renderSection(s: Section, base: Ctx): string {
     "background-color": s.style.bg,
     "border-radius": rt || rb ? `${px(rt)} ${px(rt)} ${px(rb)} ${px(rb)}` : undefined,
     padding: `${px(s.style.padTop)} ${px(s.style.padX)} ${px(s.style.padBottom)} ${px(s.style.padX)}`,
-  })}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cells}</tr></table></td></tr>`;
+  })}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"${s.style.reverse ? ` dir="rtl"` : ""}><tr>${cells}</tr></table></td></tr>`;
 }
 
 // ---- document -----------------------------------------------------------
@@ -399,6 +404,7 @@ a{text-decoration:underline;}
 .px{padding-left:${MOBILE_PAD_X}px!important;padding-right:${MOBILE_PAD_X}px!important;}
 .stack{display:block!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important;padding-bottom:24px!important;}
 .stack-last{padding-bottom:0!important;}
+.stack-center td table{float:none!important;margin:0 auto!important;}
 .h-xl{font-size:32px!important;line-height:38px!important;}
 .h-lg{font-size:28px!important;line-height:34px!important;}
 }`;

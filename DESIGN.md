@@ -14,7 +14,8 @@ Design rules for every Manan Wellness email template. It is built from the Figma
 | `design-ref/design-guidance.png` | Material 3 Design Kit guidance (Material Symbols, Google Fonts, theme builder) |
 | `reference/doctor_invitation_mail_ref.png` | Approved layout reference for a full email |
 | `assets/manan-logo.png` | Wordmark logo (the "MW" scribble) |
-| `assets/illustration-manan.png` | Hero illustration (two speech bubbles) |
+| `assets/illustration-manan.png` | Original hero illustration (two speech bubbles) |
+| `assets/illustrations/*.svg` | Doctor invitation art: onboarding hero and four feature pictures. `npm run icons` exports them to PNG |
 
 The foundation is **Material 3**, using Google's colour family (Green, Blue, Purple, Yellow, Red) with Material Symbols for icons.
 
@@ -196,14 +197,14 @@ Load Inter with a `<link>` or `@import` in `<head>` for clients that support it 
 
 ### Scale
 
-Sizes were fitted to `reference/doctor_invitation_mail_ref.png` by matching text widths in the 600px email (H1 wraps after "Join Manan Wellness and"). Headings of 40px or more step down to 32px on mobile, and 33–39px to 28px. Use pixel values and a unitless line-height.
+Sizes were fitted to `reference/doctor_invitation_mail_ref.png` by matching text widths in the 600px email (fitted to the earlier headline, which wrapped after "Join Manan Wellness and"). Headings of 40px or more step down to 32px on mobile, and 33–39px to 28px. Use pixel values and a unitless line-height.
 
 | Role | Size | Weight | Line-height | Colour | Notes |
 |---|---|---|---|---|---|
-| Eyebrow | 12px | 600 | 1.4 | Green Dark | Upper case, `0.08em` letter-spacing, centred, above the H1 (the only upper-case text) |
+| Eyebrow | 12px | 600 | 1.4 | Green Dark | Sentence case, `0.08em` letter-spacing, centred, above the H1 |
 | Hero heading (H1) | 34px (28px on mobile) | 600 | 1.25 | ink | Tight letter-spacing: `-0.02em`. Centred in the hero. |
-| Section heading (H2) | 28px | 600 | 1.25 | ink or Green Darker | e.g. "Why join Manan", "How it works" |
-| Closing heading (H2, centred) | 32px (28px on mobile) | 600 | 1.25 | ink | e.g. "Ready when you are" |
+| Section heading (H2) | 28px | 600 | 1.25 | ink or Green Darker | e.g. "What doctors use in the Manan app", "How it works" |
+| Closing heading (H2, centred) | 32px (28px on mobile) | 600 | 1.25 | ink | e.g. "If this sounds useful" |
 | Card title (H3) | 18px | 600 | 1.3 | ink | e.g. "Reach patients" |
 | Lead paragraph | 16px | 400 | 1.6 | Grey Light:active | Under the hero heading, centred |
 | Body | 16px | 400 | 1.55 | Grey Light:active | Greeting and intro paragraphs |
@@ -212,7 +213,7 @@ Sizes were fitted to `reference/doctor_invitation_mail_ref.png` by matching text
 | Meta / preheader | 12px | 400 | 1.4 | Grey Light:hover | Preheader line, centred |
 | Footer | 12px | 400 | 1.5 | Grey Light:hover | Links in Green Dark |
 
-- Sentence case everywhere, except the eyebrow label. No title case in headings.
+- Sentence case everywhere. No title case in headings.
 - Left-align text in the body. Centre the hero and the closing call-to-action block.
 - Keep headings to two lines at the 600px width.
 - Minimum body size is 14px. Footer and legal text may go to 12px.
@@ -240,12 +241,12 @@ This is the approved layout from `doctor_invitation_mail_ref.png`. Reuse the ord
 |---|---|---|---|
 | 1 | Preheader | Page | One line of preview text, centred, 12px, no link |
 | 2 | Brand | Page | Green logo mark and "Manan Wellness", centred |
-| 3 | Illustration | Surface White:active | `illustration-manan.png` at its natural 380px width, centred, 40px above and below, 24px top corners |
-| 4 | Hero | White | Eyebrow "Invitation for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
-| 5 | Greeting | White | "Dear Doctor," in 600 weight, then one short paragraph that starts "We at Manan Wellness…" (no sender introduction) |
-| 6 | Benefits | White | H2, then a 2 x 2 grid (32px gap): icon in a circle, title, short description. No subtitle. |
+| 3 | Illustration | Surface White:active | `illustration1.svg` (hosted on mananwellness.com) at its natural 380px width, centred, 40px above and below, 24px top corners |
+| 4 | Hero | White | Eyebrow "A note for doctors", centred H1, centred lead paragraph, one primary button (no arrow) |
+| 5 | Greeting | White | "Dear Doctor," in 600 weight, then one short paragraph that starts "I'm writing from Manan Wellness…" (no sender name or role) |
+| 6 | Features | White | H2, then four rows of picture (240px) beside title and short description, alternating sides. No subtitle. |
 | 7 | Process | Surface Normal:hover | H2 and 3 numbered steps: number circle, title, description |
-| 8 | Closing CTA | White | Centred H2 and one line of text. "Join Manan" (primary, arrow) and "Chat on WhatsApp" (secondary, chat icon) side by side |
+| 8 | Closing CTA | White | Centred H2 and one line of text. "Open the guide" (primary, arrow) and "Message on WhatsApp" (secondary, chat icon), 40px tall, side by side and centred |
 | 9 | Signature | White | "Warm regards," then "The Manan Wellness team" in 600 weight and the WhatsApp number. Then the company line and the confidentiality line in 600 weight. |
 | 10 | Footer | Surface Normal:hover | Grey logo mark and domain, partnerships email and postal address, reason-for-receiving line. No Privacy, Terms or Unsubscribe links in the default (they were dead `#` links). 24px bottom corners |
 
@@ -253,7 +254,7 @@ The onboarding guide link is `https://mananwellness.com/blog/doctor-onboarding-g
 
 ### 4.3 Columns
 
-- Multi-column blocks are equal cells on desktop. Steps use three columns with 16px gutters. The benefits grid uses two columns with 32px gutters.
+- Multi-column blocks are equal cells on desktop. Steps use three columns with 16px gutters. Feature rows use two columns with a 32px gutter. Rows with the picture on the right still show it first on mobile.
 - On mobile (under 480px) they **stack to one column**, with 24px between items.
 - Each item is left-aligned. Never centre the text in a column.
 
@@ -277,22 +278,22 @@ The onboarding guide link is `https://mananwellness.com/blog/doctor-onboarding-g
 
 ### 5.2 Buttons
 
-All buttons are **pill shaped**, 48px tall, with 24–32px horizontal padding and a trailing arrow (`→`) when the action moves the user forward.
+All buttons are **pill shaped**, 48px tall (40px for the paired closing buttons), with 24–32px horizontal padding and a trailing arrow (`→`) when the action moves the user forward.
 
 | Variant | Background | Text | Border | Use |
 |---|---|---|---|---|
 | Primary | Green Dark `#277E3E` | White | none | The one main action per section |
-| Secondary | Transparent / white | Green Dark | 1.5px solid Green Dark | A lower-priority or alternative action (e.g. "Chat on WhatsApp") |
+| Secondary | Transparent / white | Green Dark | 1.5px solid Green Dark | A lower-priority or alternative action (e.g. "Message on WhatsApp") |
 
 - One primary button per section. At most one primary and one secondary side by side.
 - Build buttons as **bulletproof buttons**: a table cell with `bgcolor` and a padded `<a>`, with `mso` fallbacks. Don't use `<button>` or an image.
-- Button labels are short and start with a verb: "Read the onboarding guide", "Join Manan".
+- Button labels are short and start with a verb: "Read the onboarding guide", "Open the guide".
 - Optionally put a plain-text fallback link under a button that matters. Style it at 13px in Green Dark, underlined, centred under the button. The doctor invitation leaves these out.
 
-### 5.3 Feature item (benefits)
+### 5.3 Feature item
 
-- 24px Material Symbols icon in Green Normal `#34A853`, as a PNG (see 6).
-- 8–16px below it: H3 title (18px, 600), then a 15px description of one or two short sentences. No subtitle line.
+- A 240 x 190 illustration on its own rounded grey tile. The default template links the SVG files hosted on mananwellness.com, which Gmail and Outlook do not display; the PNG copies in `public/images/` do display.
+- Beside it, vertically centred: H3 title (18px, 600), then a 15px description of one or two short sentences. No subtitle line.
 
 ### 5.4 Step item (process)
 

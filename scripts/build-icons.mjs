@@ -1,5 +1,5 @@
 // Renders the Material Symbols used in emails to 48x48 PNGs (2x of 24px),
-// and recoloured copies of the logo mark.
+// recoloured copies of the logo mark, the email illustrations and the app icons.
 // Run: node scripts/build-icons.mjs
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import sharp from "sharp";
@@ -48,6 +48,21 @@ for (const { name, color } of marks) {
     .toBuffer();
   await writeFile(`public/images/${name}.png`, png);
   console.log(`wrote public/images/${name}.png`);
+}
+
+// Illustrations: email clients do not show SVG, so each one is exported as a PNG at 2x.
+const illustrations = [
+  { from: "onboarding", to: "illustration-onboarding" },
+  { from: "video-consultations", to: "feature-video" },
+  { from: "ai-scribe", to: "feature-scribe" },
+  { from: "follow-up-scheduling", to: "feature-scheduling" },
+  { from: "health-records", to: "feature-records" },
+];
+for (const { from, to } of illustrations) {
+  await sharp(`assets/illustrations/${from}.svg`, { density: 144 }) // 72 is 1x
+    .png()
+    .toFile(`public/images/${to}.png`);
+  console.log(`wrote public/images/${to}.png`);
 }
 
 // Browser tab and home-screen icons: the white mark on a rounded Green Normal square.
